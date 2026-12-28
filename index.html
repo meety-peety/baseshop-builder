@@ -1059,6 +1059,70 @@ body.tab-meet #hdr,body.tab-meet .foot,body.tab-meet #p-meet > .card.mdf{display
   #p-lic .rt2.r6 td.lmdc .amdw select{font-size:12.5px!important;padding:4px 6px!important}
 }
 
+
+/* v86: Together tab, Events + attendance (bs-v1:events, saved in the app and synced like the other bs-v1 keys) */
+#p-gt .evh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:4px 2px 8px}
+#p-gt .evh b{font-family:var(--fc);font-size:22px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#e6ebee}
+#p-gt .evbtn{border:1px solid #35aef5;background:linear-gradient(180deg,#35aef5,#0076c2);color:#fff;border-radius:10px;padding:8px 14px;font-size:14px;font-weight:800;cursor:pointer}
+#p-gt .evbtn.sec{background:#1d2328;border-color:#5a6872;color:#e6ebee}
+#p-gt .evbtn.danger{background:#1d2328;border-color:#a8454f;color:#ff8a95}
+#p-gt .evbtn.sm{padding:6px 10px;font-size:12.5px}
+#p-gt .evchips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+#p-gt .evchip{border:1px solid #4a5963;background:#1d2328;color:#cfd6db;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:700;cursor:pointer}
+#p-gt .evchip.on{background:#0b6fb0;border-color:#6cc3f5;color:#fff}
+#p-gt .evchip small{opacity:.8;margin-left:3px}
+#p-gt .evform{border:1px solid #3f6f8f;background:#1b2329;border-radius:14px;padding:12px;margin:0 0 10px}
+#p-gt .evform h4{margin:0 0 8px;font-family:var(--fc);font-size:17px;letter-spacing:1.2px;text-transform:uppercase;color:#9fd6f8}
+#p-gt .evgrid{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:640px){#p-gt .evgrid{grid-template-columns:2fr 1fr 1.3fr}}
+#p-gt label.evl{display:block;font-size:11.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#aab4bb;margin-bottom:3px}
+#p-gt input.evi,#p-gt select.evi{width:100%;box-sizing:border-box;background:#12181c;border:1px solid #5a6872;border-radius:9px;padding:9px 10px;font-size:16px;color:#fff;min-width:0;color-scheme:dark}
+#p-gt input.evi:focus,#p-gt select.evi:focus{outline:none;border-color:#6cc3f5;box-shadow:0 0 0 2px rgba(108,195,245,.25)}
+#p-gt .evtypes{display:flex;gap:6px;flex-wrap:wrap}
+#p-gt .evtypes button{flex:1 1 auto;border:1px solid #5a6872;background:#12181c;color:#cfd6db;border-radius:9px;padding:9px 8px;font-size:13.5px;font-weight:700;cursor:pointer}
+#p-gt .evtypes button.on{background:#0b6fb0;border-color:#6cc3f5;color:#fff}
+#p-gt .evacts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#p-gt .everr{color:#ff8a95;font-size:12.5px;font-weight:700;margin-top:6px}
+#p-gt .evlist{display:flex;flex-direction:column;gap:6px;margin:0 0 10px}
+#p-gt .evitem{display:flex;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid #4a5963;background:#1d2328;color:#e6ebee;border-radius:12px;padding:9px 11px;cursor:pointer;min-width:0}
+#p-gt .evitem.on{border:2px solid #6cc3f5;background:#16303f;padding:8px 10px}
+#p-gt .evitem .evn{flex:1 1 auto;min-width:0;font-weight:800;font-size:15px;overflow-wrap:anywhere}
+#p-gt .evitem .evd{flex:0 0 auto;font-size:12px;color:#aab4bb;font-weight:700;white-space:nowrap}
+#p-gt .evtag{display:inline-block;flex:0 0 auto;border-radius:6px;padding:2px 7px;font-size:11px;font-weight:800;letter-spacing:.4px;white-space:nowrap;border:1px solid}
+#p-gt .evtag.t0{background:rgba(108,195,245,.14);border-color:#3f8fbf;color:#9fd6f8}
+#p-gt .evtag.t1{background:rgba(245,196,81,.14);border-color:#a8842f;color:#f5c451}
+#p-gt .evtag.t2{background:rgba(22,236,6,.12);border-color:#3d9a36;color:#7cf073}
+#p-gt .evempty{border:1px dashed #4a5963;border-radius:12px;padding:14px;text-align:center;color:#aab4bb;font-size:13.5px}
+#p-gt .evcur{border:2px solid #3f8fbf;border-radius:16px;background:#1b2329;padding:12px;margin:0 0 10px}
+#p-gt .evcurtop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
+#p-gt .evcurname{font-family:var(--fc);font-size:26px;font-weight:800;letter-spacing:.8px;color:#fff;line-height:1.1;overflow-wrap:anywhere}
+#p-gt .evcurmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px;color:#cfd6db;font-size:13px;font-weight:700}
+#p-gt .evcount{margin-left:auto;border:1px solid #6cc3f5;border-radius:10px;padding:4px 10px;background:#0f2533;color:#fff;font-weight:800;font-size:14px;white-space:nowrap}
+#p-gt .evcount small{color:#9fd6f8;font-weight:700;margin-left:3px}
+#p-gt .evtblwrap{overflow-x:auto;border:1px solid #4a5963;border-radius:12px;margin-top:10px}
+#p-gt table.evt{width:100%;border-collapse:collapse;table-layout:fixed}
+#p-gt table.evt th{background:#0f2533;color:#9fd6f8;font-family:var(--fc);font-size:13px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;text-align:left;padding:7px 6px;border-bottom:2px solid #3f8fbf}
+#p-gt table.evt td{border-bottom:1px solid #3a4650;border-right:1px solid #2f3a42;padding:4px 3px;vertical-align:middle;min-width:0}
+#p-gt table.evt td:last-child,#p-gt table.evt th:last-child{border-right:0}
+#p-gt table.evt th.evx,#p-gt table.evt td.evx{width:38px;text-align:center;padding:2px}
+#p-gt table.evt input{width:100%;box-sizing:border-box;background:#12181c;border:1px solid #4a5963;border-radius:7px;padding:8px 6px;font-size:14px;color:#fff;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#p-gt table.evt input:focus{outline:none;border-color:#6cc3f5;box-shadow:0 0 0 2px rgba(108,195,245,.25)}
+#p-gt table.evt input::placeholder,#p-gt table.evt textarea::placeholder{color:#5f6b74}
+#p-gt table.evt textarea{display:block;width:100%;box-sizing:border-box;background:#12181c;border:1px solid #4a5963;border-radius:7px;padding:8px 6px;font-size:14px;line-height:1.3;color:#fff;min-width:0;resize:none;overflow:hidden;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;font-family:inherit;min-height:36px}
+#p-gt table.evt textarea:focus{outline:none;border-color:#6cc3f5;box-shadow:0 0 0 2px rgba(108,195,245,.25)}
+#p-gt .evsug{position:fixed;z-index:60;background:#12181c;border:1px solid #6cc3f5;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.5);max-height:230px;overflow-y:auto;display:none}
+#p-gt .evsug.on{display:block}
+#p-gt .evsug button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #2f3a42;color:#fff;padding:9px 10px;font-size:14px;cursor:pointer}
+#p-gt .evsug button:last-child{border-bottom:0}
+#p-gt .evsug button small{display:block;color:#9aa5ad;font-size:11.5px;margin-top:1px}
+@media(max-width:480px){#p-gt table.evt textarea{font-size:13px;padding:8px 4px}}
+#p-gt table.evt td.evx button{border:1px solid #a8454f;background:#1d2328;color:#ff8a95;border-radius:7px;width:30px;height:30px;font-size:15px;font-weight:800;cursor:pointer;padding:0}
+#p-gt table.evt tr.evnone td{padding:14px 8px;text-align:center;color:#aab4bb;font-size:13px}
+#p-gt .evfoot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+#p-gt .evsave{font-size:12px;font-weight:700;color:#aab4bb;margin-left:auto}
+#p-gt .evsave.ok{color:#7cf073}#p-gt .evsave.bad{color:#ff8a95}
+#p-gt .evhint{font-size:11.5px;color:#8c979f;margin-top:6px;line-height:1.4}
+@media(max-width:480px){#p-gt table.evt input{font-size:13px;padding:8px 4px}#p-gt table.evt th{font-size:11.5px;padding:6px 4px}#p-gt .evitem .evd{font-size:11px}}
 </style>
 </head>
 <body>
@@ -1184,10 +1248,11 @@ body.tab-meet #hdr,body.tab-meet .foot,body.tab-meet #p-meet > .card.mdf{display
     <div class="card lbnotes" id="lbNotes"></div>
   </section>
 
-  <!-- TAB 6 (v27): GET TOGETHER. Placeholder only (no store key yet); front liners, System Builder MD Club 3-3-30, contests, events. -->
+  <!-- TAB 6: GET TOGETHER. v86: Events (Team Get-together, Convention, Boot Camp) with attendance, store key bs-v1:events. -->
+  <!-- v86: Events + attendance live in #gtBody (store key bs-v1:events, saved by the app). -->
   <section class="page" id="p-gt">
-    <div class="card mdf"><div class="mdft">Get Together</div><div class="mdfs">Building front liners, coming soon</div></div>
-    <div class="card"><div class="wait">System Builder MD Club 3-3-30, contests and events will live here. Content coming soon.</div></div>
+    <div class="card mdf"><div class="mdft">Get Together</div><div class="mdfs">Events and attendance</div></div>
+    <div id="gtBody"></div>
   </section>
 
   <!-- TAB 5 (v32): POINTS AND RECRUITS (hash #trends kept). MyWFG report from bs-v1:pointsrecruits on top; the old Trends dashboard (daily inputs) below. -->
@@ -1241,7 +1306,7 @@ body.tab-meet #hdr,body.tab-meet .foot,body.tab-meet #p-meet > .card.mdf{display
 <script>
 // ==== APP VERSION: on EVERY deploy bump APP_VERSION here AND "v" in version.json to the same new value. ====
 // The app compares them on open / when it comes back to the foreground and reloads itself once if they differ (fixes stale phone Home Screen copies).
-var APP_VERSION="2026.12.17-85";
+var APP_VERSION="2026.12.28-86";
 // ==== CLOUD SYNC: every device syncs all bs-v1:* keys with one public no-auth JSON bin (npoint.io). No tokens/keys anywhere. ====
 // Prefix bs-v1: (NOT nn-v1:) so this app's localStorage never overlaps the fitness app, including if both were ever served from one origin.
 var SYNC_CONFIG={url:"https://api.npoint.io/5b132b3a6768f39258a9"};
@@ -2720,7 +2785,148 @@ var SYNC_CONFIG={url:"https://api.npoint.io/5b132b3a6768f39258a9"};
     calOpen({mode:"month",value:$("lbMon").value,min:ks[ks.length-1]+"-01",max:ks[0]+"-28",title:"Bulletin month",ok:function(k){return !!set[k];},mark:function(k){return !!set[k];},legend:"Month saved",pick:lbSet});});
   function navReveal(){var nav=$("tabs"),b=nav.querySelector("button.on");if(!b||nav.scrollWidth<=nav.clientWidth+1)return;var l=b.offsetLeft,r=l+b.offsetWidth;
     if(l<nav.scrollLeft+8)nav.scrollLeft=Math.max(0,l-24);else if(r>nav.scrollLeft+nav.clientWidth-8)nav.scrollLeft=r-nav.clientWidth+24;}
-  var tab="meet",TABS={meet:renderMeet,cert:renderCert,up:renderUp,rec:renderRec,lic:renderLic,md:renderMd,trends:renderPR,tview:renderTV,lb:renderLb,gt:function(){},adm:renderAdm,att:renderAtt};
+
+  // ================= v86: TOGETHER TAB, EVENTS + ATTENDANCE =================
+  // Store key bs-v1:events (app-owned; written only by this page through setJ + cloud sync, write_key.py refuses it):
+  //   {"v":1,"events":[{id,name,date:"YYYY-MM-DD",type,u,del?,du?,rows:[{id,a,md,smd,u,del?,du?}]}]}
+  // Deletes are tombstones (del:1) so a delete on one device is not undone by another device's older copy.
+  var EV_TYPES=["Team Get-together","Convention","Boot Camp"];
+  var EV={filter:"all",sel:(function(){try{return localStorage.getItem("bs-ui:ev")||"";}catch(e){return "";}})(),form:null,msg:"",pend:false};
+  function evSaveSel(){try{if(EV.sel)localStorage.setItem("bs-ui:ev",EV.sel);else localStorage.removeItem("bs-ui:ev");}catch(e){}}
+  function evId(p){return p+"_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,7);}
+  function evData(){var d=getJ("events",null);if(!d||typeof d!=="object"||Array.isArray(d))d={v:1,events:[]};if(!Array.isArray(d.events))d.events=[];return d;}
+  function evLive(d){return (d.events||[]).filter(function(e){return e&&e.id&&!e.del;});}
+  function evRows(e){return ((e&&e.rows)||[]).filter(function(r){return r&&r.id&&!r.del;});}
+  function evTypeIx(t){var i=EV_TYPES.indexOf(t);return i<0?0:i;}
+  function evDate(k){if(!/^\d{4}-\d{2}-\d{2}$/.test(k||""))return k||"";var d=parse(k);return DOW[d.getUTCDay()]+", "+MON[d.getUTCMonth()]+" "+d.getUTCDate()+", "+d.getUTCFullYear();}
+  function evSort(a,b){return String(b.date||"").localeCompare(String(a.date||""))||(+b.u||0)-(+a.u||0);}
+  function evClean(s){return String(s==null?"":s).replace(/\s+/g," ").trim().slice(0,80);}
+  function evCommit(d){EV.pend=true;setJ("events",d);}
+  // name suggestions: people already in the store (bs-v1:people, else the attendance roster), with their MD and SMD when known
+  function evStrip(s){return String(s||"").replace(/\s*\((MD|SMD|EMD|CEO MD)\)\s*$/i,"").trim();}
+  function evLabel(s){s=String(s||"");return /^saurabh nair\b/i.test(s.trim())?s.replace(/saurabh nair/i,"Mandeep Bal"):s;}
+  function evPeople(){
+    var out=[],seen={},P=getJ("people",null),R=getJ("attendance_roster",null);
+    var SMD={base:"Harpreet Singh",superbase:"Sunchandan Singh"};
+    function add(name,aka,team,md,mdOk){
+      name=evClean(evLabel(name));if(!name)return;var k=name.toLowerCase();if(seen[k])return;seen[k]=1;
+      out.push({n:name,aka:(aka||[]).map(function(x){return evClean(evLabel(x));}).filter(Boolean),md:mdOk?evStrip(evLabel(md)):"",smd:SMD[team]||""});
+    }
+    if(P&&Array.isArray(P.people)){P.people.forEach(function(p){var u=p.upline||{};add(p.name,p.aka,p.team,u.md,u.kind==="manual"||u.kind==="md"||u.kind==="owner"||u.kind==="smd");});}
+    else if(R&&R.sections){["base","superbase"].forEach(function(t){(R.sections[t]||[]).forEach(function(p){var m=p.md_man||p.md;add(p.name,p.aka,p.team,m,m&&m!=="Unknown"&&(p.md_man||p.md_k==="md"||p.md_k==="owner"||p.md_k==="man"||p.md_k==="smd"));});});}
+    out.sort(function(a,b){return a.n.localeCompare(b.n);});return out;}
+  function evFind(name){var k=evClean(name).toLowerCase();if(!k)return null;var L=evPeople(),i;
+    for(i=0;i<L.length;i++)if(L[i].n.toLowerCase()===k)return L[i];
+    for(i=0;i<L.length;i++)if(L[i].aka.some(function(x){return x.toLowerCase()===k;}))return L[i];
+    return null;}
+  function evGrow(t){if(!t||t.tagName!=="TEXTAREA")return;t.style.height="auto";t.style.height=(t.scrollHeight+2)+"px";}
+  function evGrowAll(){[].forEach.call(document.querySelectorAll("#p-gt table.evt textarea"),evGrow);}
+  var EVSUG={el:null,items:[]};
+  function evSugHide(){var s=$("evSug");if(s){s.classList.remove("on");s.innerHTML="";}EVSUG.el=null;}
+  function evSugShow(el){var s=$("evSug");if(!s)return;var f=el.dataset.f,q=evClean(el.value).toLowerCase(),items=[];
+    if(f==="a"){evPeople().forEach(function(p){var hay=(p.n+" "+p.aka.join(" ")).toLowerCase();if(!q||hay.indexOf(q)>=0)items.push({v:p.n,sub:[p.md?"MD: "+p.md:"",p.smd?"SMD: "+p.smd:""].filter(Boolean).join(" · "),p:p});});}
+    else{var set={};evPeople().forEach(function(p){if(p[f])set[p[f]]=1;});Object.keys(set).sort().forEach(function(n){if(!q||n.toLowerCase().indexOf(q)>=0)items.push({v:n,sub:""});});}
+    items=items.slice(0,8);if(!items.length){evSugHide();return;}
+    EVSUG.el=el;EVSUG.items=items;
+    s.innerHTML=items.map(function(it,i){return '<button type="button" role="option" data-si="'+i+'">'+esc(it.v)+(it.sub?'<small>'+esc(it.sub)+'</small>':'')+'</button>';}).join("");
+    var r=el.getBoundingClientRect(),W=Math.min(Math.max(r.width,220),window.innerWidth-12),left=Math.max(6,Math.min(r.left,window.innerWidth-W-6));
+    s.style.width=W+"px";s.style.left=left+"px";s.classList.add("on");
+    var below=window.innerHeight-r.bottom;if(below<160&&r.top>below){s.style.top="";s.style.bottom=(window.innerHeight-r.top+2)+"px";}else{s.style.bottom="";s.style.top=(r.bottom+2)+"px";}
+  }
+  function evSugPick(i){var el=EVSUG.el,it=EVSUG.items[i];if(!el||!it)return;var tr=el.closest("tr[data-r]");el.value=it.v;
+    var d=evData(),c=evGet(d,EV.sel),r=null;if(c)(c.rows||[]).forEach(function(x){if(x.id===tr.dataset.r)r=x;});
+    if(r&&!r.del){r[el.dataset.f]=evClean(it.v);
+      if(el.dataset.f==="a"&&it.p){var mdi=tr.querySelector('[data-f="md"]'),si=tr.querySelector('[data-f="smd"]');
+        if(it.p.md&&!evClean(r.md)){r.md=it.p.md;if(mdi)mdi.value=it.p.md;}
+        if(it.p.smd&&!evClean(r.smd)){r.smd=it.p.smd;if(si)si.value=it.p.smd;}}
+      r.u=Date.now();evCommit(d);}
+    evSugHide();evGrowAll();el.focus();}
+  function evSaveText(){if(EV.pend&&!SY.busy&&!SY.err&&SY.loaded&&!syGet("mt",{})[PREFIX+"events"]){EV.pend=false;EV.msg="ok";EV.at=new Date().toLocaleTimeString("en-CA",{timeZone:TZ,hour:"numeric",minute:"2-digit"});}
+    if(SY.err)return '<span class="evsave bad">Not synced yet ('+(SY.err==="upload"?"upload retrying":"offline")+'). Saved on this device.</span>';
+    if(EV.pend||syGet("mt",{})[PREFIX+"events"])return '<span class="evsave">Saving...</span>';
+    return '<span class="evsave'+(EV.msg==="ok"?" ok":"")+'">'+(EV.msg==="ok"?"Saved to cloud "+esc(EV.at)+" ET":"Changes save automatically")+'</span>';}
+  function evTypeButtons(cur,attr){return '<div class="evtypes">'+EV_TYPES.map(function(t,i){return '<button type="button" '+attr+'="'+esc(t)+'" class="'+(t===cur?"on":"")+'" aria-pressed="'+(t===cur)+'">'+esc(t)+'</button>';}).join("")+'</div>';}
+  function renderGt(){
+    var box=$("gtBody");if(!box)return;
+    var d=evData(),all=evLive(d).sort(evSort),list=all.filter(function(e){return EV.filter==="all"||e.type===EV.filter;});
+    var cur=null;list.forEach(function(e){if(e.id===EV.sel)cur=e;});if(!cur&&list.length){cur=list[0];EV.sel=cur.id;evSaveSel();}
+    var h='<div class="evh"><b>Events</b><button type="button" class="evbtn" id="evNew">+ New event</button></div>';
+    if(EV.form){var f=EV.form;
+      h+='<div class="evform"><h4>'+(f.id?"Edit event":"New event")+'</h4><div class="evgrid"><div><label class="evl" for="evName">Event name</label><input class="evi" id="evName" maxlength="80" placeholder="e.g. December team dinner" value="'+esc(f.name)+'"></div>'+
+        '<div><label class="evl" for="evDate">Date</label><input class="evi" id="evDate" type="date" value="'+esc(f.date)+'"></div>'+
+        '<div><label class="evl">Event type</label>'+evTypeButtons(f.type,"data-ft")+'</div></div>'+
+        (f.err?'<div class="everr">'+esc(f.err)+'</div>':'')+
+        '<div class="evacts"><button type="button" class="evbtn" id="evSave">'+(f.id?"Save changes":"Create event")+'</button><button type="button" class="evbtn sec" id="evCancel">Cancel</button></div></div>';}
+    h+='<div class="evchips"><button type="button" class="evchip'+(EV.filter==="all"?" on":"")+'" data-ef="all">All<small>'+all.length+'</small></button>'+
+      EV_TYPES.map(function(t){var n=all.filter(function(e){return e.type===t;}).length;return '<button type="button" class="evchip'+(EV.filter===t?" on":"")+'" data-ef="'+esc(t)+'">'+esc(t)+'<small>'+n+'</small></button>';}).join("")+'</div>';
+    if(!list.length){h+='<div class="evempty">'+(all.length?"No "+esc(EV.filter)+" events yet.":"No events yet. Tap + New event to create your first event.")+'</div>';}
+    else{h+='<div class="evlist" role="listbox" aria-label="Events">'+list.map(function(e){var on=cur&&e.id===cur.id;return '<button type="button" role="option" aria-selected="'+!!on+'" class="evitem'+(on?" on":"")+'" data-ev="'+esc(e.id)+'"><span class="evn">'+(on?"&#9656; ":"")+esc(e.name)+'</span><span class="evtag t'+evTypeIx(e.type)+'">'+esc(e.type)+'</span><span class="evd">'+esc(evDate(e.date))+'</span></button>';}).join("")+'</div>';}
+    if(cur){var rows=evRows(cur);
+      h+='<div class="evcur"><div class="evcurtop"><div style="min-width:0;flex:1 1 200px"><div class="evl" style="font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#9fd6f8">Now tracking</div><div class="evcurname">'+esc(cur.name)+'</div><div class="evcurmeta"><span class="evtag t'+evTypeIx(cur.type)+'">'+esc(cur.type)+'</span><span>'+esc(evDate(cur.date))+'</span></div></div>'+
+        '<div class="evcount">'+rows.length+'<small>'+(rows.length===1?"attendee":"attendees")+'</small></div></div>'+
+        '<div class="evacts"><button type="button" class="evbtn sec sm" id="evEdit">Edit event</button><button type="button" class="evbtn danger sm" id="evDel">Delete event</button></div>'+
+        '<div class="evtblwrap"><table class="evt"><colgroup><col><col><col><col style="width:38px"></colgroup><thead><tr><th>Attendee</th><th>MD</th><th>SMD</th><th class="evx"></th></tr></thead><tbody>';
+      if(!rows.length)h+='<tr class="evnone"><td colspan="4">No attendees yet. Tap + Add attendee.</td></tr>';
+      rows.forEach(function(r){h+='<tr data-r="'+esc(r.id)+'">'+
+        '<td><textarea data-f="a" rows="1" autocomplete="off" autocapitalize="words" placeholder="Name" aria-label="Attendee">'+esc(r.a)+'</textarea></td>'+
+        '<td><textarea data-f="md" rows="1" autocomplete="off" autocapitalize="words" placeholder="MD" aria-label="MD">'+esc(r.md)+'</textarea></td>'+
+        '<td><textarea data-f="smd" rows="1" autocomplete="off" autocapitalize="words" placeholder="SMD" aria-label="SMD">'+esc(r.smd)+'</textarea></td>'+
+        '<td class="evx"><button type="button" data-rd="'+esc(r.id)+'" aria-label="Delete row" title="Delete row">&times;</button></td></tr>';});
+      var ppl=evPeople(),mds={},smds={};ppl.forEach(function(p){if(p.md)mds[p.md]=1;if(p.smd)smds[p.smd]=1;});
+      h+='</tbody></table></div><datalist id="evPeopleDL">'+ppl.map(function(p){return '<option value="'+esc(p.n)+'">';}).join("")+'</datalist>'+
+        '<datalist id="evMdDL">'+Object.keys(mds).sort().map(function(n){return '<option value="'+esc(n)+'">';}).join("")+'</datalist>'+
+        '<datalist id="evSmdDL">'+Object.keys(smds).sort().map(function(n){return '<option value="'+esc(n)+'">';}).join("")+'</datalist>'+
+        '<div class="evfoot"><button type="button" class="evbtn" id="evAdd">+ Add attendee</button>'+evSaveText()+'</div>'+
+        '<div class="evsug" id="evSug" role="listbox"></div><div class="evhint">Pick a name from the suggestions to fill MD and SMD when known, or type any name. Tap a cell to edit it.</div></div>';
+    }
+    box.innerHTML=h;evSugHide();evGrowAll();
+  }
+  function evCurId(){return EV.sel;}
+  function evGet(d,id){var f=null;(d.events||[]).forEach(function(e){if(e&&e.id===id&&!e.del)f=e;});return f;}
+  (function(){
+    var box=$("gtBody");if(!box)return;
+    box.addEventListener("click",function(e){
+      var b=e.target.closest("button");if(!b)return;
+      if(b.id==="evNew"){EV.form={id:"",name:"",date:today,type:EV.filter!=="all"?EV.filter:EV_TYPES[0]};renderGt();var n=$("evName");if(n)n.focus();return;}
+      if(b.id==="evCancel"){EV.form=null;renderGt();return;}
+      if(b.dataset.ft){if(EV.form){EV.form.name=$("evName")?$("evName").value:EV.form.name;EV.form.date=$("evDate")?$("evDate").value:EV.form.date;EV.form.type=b.dataset.ft;EV.form.err="";renderGt();}return;}
+      if(b.id==="evSave"){var f=EV.form;if(!f)return;f.name=evClean($("evName").value);f.date=$("evDate").value;
+        if(!f.name){f.err="Please enter an event name.";renderGt();return;}
+        if(!/^\d{4}-\d{2}-\d{2}$/.test(f.date)){f.err="Please pick a date.";renderGt();return;}
+        if(EV_TYPES.indexOf(f.type)<0){f.err="Please pick an event type.";renderGt();return;}
+        var d=evData(),now=Date.now();
+        if(f.id){var ev=evGet(d,f.id);if(ev){ev.name=f.name;ev.date=f.date;ev.type=f.type;ev.u=now;}}
+        else{var ne={id:evId("ev"),name:f.name,date:f.date,type:f.type,u:now,rows:[]};d.events.push(ne);EV.sel=ne.id;evSaveSel();if(EV.filter!=="all"&&EV.filter!==f.type)EV.filter="all";}
+        evCommit(d);EV.form=null;renderGt();return;}
+      if(b.dataset.ef){EV.filter=b.dataset.ef;renderGt();return;}
+      if(b.dataset.ev){EV.sel=b.dataset.ev;evSaveSel();renderGt();return;}
+      if(b.id==="evEdit"){var d1=evData(),c1=evGet(d1,EV.sel);if(c1){EV.form={id:c1.id,name:c1.name,date:c1.date,type:c1.type};renderGt();var n1=$("evName");if(n1)n1.focus();}return;}
+      if(b.id==="evDel"){var d2=evData(),c2=evGet(d2,EV.sel);if(!c2)return;if(!confirm('Delete the event "'+c2.name+'" and its attendance?'))return;c2.del=1;c2.du=Date.now();evCommit(d2);EV.sel="";evSaveSel();renderGt();return;}
+      if(b.id==="evAdd"){var d3=evData(),c3=evGet(d3,EV.sel);if(!c3)return;c3.rows=c3.rows||[];var nr={id:evId("r"),a:"",md:"",smd:"",u:Date.now()};c3.rows.push(nr);evCommit(d3);renderGt();
+        var inp=box.querySelector('tr[data-r="'+nr.id+'"] input[data-f="a"]');if(inp)inp.focus();return;}
+      if(b.dataset.rd){var d4=evData(),c4=evGet(d4,EV.sel);if(!c4)return;var rr=null;(c4.rows||[]).forEach(function(r){if(r.id===b.dataset.rd)rr=r;});if(!rr)return;
+        if((rr.a||rr.md||rr.smd)&&!confirm("Delete this attendee row?"))return;rr.del=1;rr.du=Date.now();evCommit(d4);renderGt();return;}
+    });
+    function rowEdit(e,done){var inp=e.target;if(!inp||!inp.dataset||!inp.dataset.f||(inp.tagName!=="INPUT"&&inp.tagName!=="TEXTAREA"))return;var tr=inp.closest("tr[data-r]");if(!tr)return;
+      var d=evData(),c=evGet(d,EV.sel);if(!c)return;var r=null;(c.rows||[]).forEach(function(x){if(x.id===tr.dataset.r)r=x;});if(!r||r.del)return;
+      var v=String(inp.value||"").slice(0,80);if(done)v=evClean(v);
+      if(r[inp.dataset.f]===v&&!(done&&inp.dataset.f==="a"))return;
+      r[inp.dataset.f]=v;r.u=Date.now();
+      if(done&&inp.dataset.f==="a"){var p=evFind(v);if(p){var mdi=tr.querySelector('[data-f="md"]'),si=tr.querySelector('[data-f="smd"]');
+        if(p.md&&!evClean(r.md)){r.md=p.md;if(mdi)mdi.value=p.md;}
+        if(p.smd&&!evClean(r.smd)){r.smd=p.smd;if(si)si.value=p.smd;}}}
+      evCommit(d);
+      var sv=box.querySelector(".evsave");if(sv){sv.textContent="Saving...";sv.className="evsave";}
+    }
+    box.addEventListener("input",function(e){rowEdit(e,false);if(e.target&&e.target.dataset&&e.target.dataset.f){evGrow(e.target);evSugShow(e.target);}});
+    box.addEventListener("focusin",function(e){if(e.target&&e.target.dataset&&e.target.dataset.f)evSugShow(e.target);});
+    box.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.dataset&&e.target.dataset.f){e.preventDefault();evSugHide();e.target.blur();}});
+    box.addEventListener("mousedown",function(e){var b=e.target.closest("#evSug button");if(b){e.preventDefault();evSugPick(+b.dataset.si);}});
+    window.addEventListener("resize",function(){if(tab==="gt")evGrowAll();});
+    box.addEventListener("change",function(e){rowEdit(e,true);});
+    box.addEventListener("focusout",function(e){rowEdit(e,true);setTimeout(function(){if(!EVSUG.el||document.activeElement!==EVSUG.el)evSugHide();},150);});
+  })();
+  var tab="meet",TABS={meet:renderMeet,cert:renderCert,up:renderUp,rec:renderRec,lic:renderLic,md:renderMd,trends:renderPR,tview:renderTV,lb:renderLb,gt:renderGt,adm:renderAdm,att:renderAtt};
   function show(t){t=t||"";var retired=t==="agenda"||t==="gold"||t==="cold";if(t==="goal"||t==="main"||retired)t="meet";   /* #goal / #main open the Goal tab; old Agenda / Prospects hashes land there too */
     if(t.indexOf("trends/")===0){tvSlug=t.slice(7);t="tview";}else if(t==="tview")t=tvSlug?"tview":"trends";if(!TABS[t])t="meet";if(retired){try{history.replaceState(null,"","#goal");}catch(x){}}tab=t;[].forEach.call(document.querySelectorAll(".page"),function(p){p.classList.toggle("on",p.id==="p-"+t);});
     var hb=t==="tview"?"trends":t;[].forEach.call(document.querySelectorAll("#tabs button"),function(b){b.classList.toggle("on",b.dataset.t===hb);});document.body.classList.toggle("tab-meet",t==="meet");$("hdr").hidden=t==="tview"||t==="md"||t==="lic"||t==="up"||t==="gt"||t==="lb"||t==="rec"||t==="trends"||t==="adm"||t==="att"||t==="meet";renderHeader();TABS[t]();renderUpd(t);navReveal();}
@@ -2800,7 +3006,31 @@ var SYNC_CONFIG={url:"https://api.npoint.io/5b132b3a6768f39258a9"};
     var updated=A.updated;if(B.updated&&(!updated||String(B.updated)>String(updated)))updated=B.updated;
     return JSON.stringify({v:1,updated:updated,months:months});
   }
+
+  function evMerge(sa,sb){
+    var A=typeof sa==="string"?syParse(sa):sa,B=typeof sb==="string"?syParse(sb):sb;
+    if(!A||typeof A!=="object"||!Array.isArray(A.events))return typeof sb==="string"?sb:JSON.stringify(sb);
+    if(!B||typeof B!=="object"||!Array.isArray(B.events))return typeof sa==="string"?sa:JSON.stringify(sa);
+    function live(x){return x&&!x.del;}
+    function rowMerge(x,y){if(!x)return y;if(!y)return x;var w=(+y.u||0)>=(+x.u||0)?y:x,o=w===y?x:y,r=Object.assign({},o,w);
+      var dx=x.del?+x.du||+x.u||0:0,dy=y.del?+y.du||+y.u||0:0;
+      if(x.del||y.del){var dt=Math.max(dx,dy);if(dt>=Math.max(+x.u||0,+y.u||0)){r.del=1;r.du=dt;}else{delete r.del;delete r.du;}}
+      return r;}
+    function evOne(x,y){if(!x)return y;if(!y)return x;
+      var w=(+y.u||0)>=(+x.u||0)?y:x,o=w===y?x:y,e=Object.assign({},o,w);
+      var dx=x.del?+x.du||+x.u||0:0,dy=y.del?+y.du||+y.u||0:0;
+      if(x.del||y.del){var dt=Math.max(dx,dy);if(dt>=Math.max(+x.u||0,+y.u||0)){e.del=1;e.du=dt;}else{delete e.del;delete e.du;}}
+      var by={},order=[];
+      (x.rows||[]).concat(y.rows||[]).forEach(function(r){if(!r||!r.id)return;if(by[r.id]===undefined){order.push(r.id);by[r.id]=r;}else by[r.id]=rowMerge(by[r.id],r);});
+      // rows only on one side: still need merge with same id from both; handled above since concat includes both and second visit merges
+      e.rows=order.map(function(id){return by[id];});
+      return e;}
+    var by={},order=[];
+    (A.events||[]).concat(B.events||[]).forEach(function(e){if(!e||!e.id)return;if(by[e.id]===undefined){order.push(e.id);by[e.id]=e;}else by[e.id]=evOne(by[e.id],e);});
+    return JSON.stringify({v:1,events:order.map(function(id){return by[id];})});
+  }
   function syMerge(fk,a,b,ta,tb){
+    if(fk===PREFIX+"events"&&a!==null&&b!==null)return evMerge(a,b);   // v86: per-event and per-row merge, newest edit wins, deletes are tombstones
     if(fk===PREFIX+"attendance"&&a!==null&&b!==null)return attMerge(a,b);   // v37: per-tick merge, newest tick wins
     if((fk===PREFIX+"attendance_md_overrides"||fk===PREFIX+"attendance_recruiter_overrides")&&a!==null&&b!==null)return ovMerge(a,b);   // v41: per-person merge, newest pick wins
     if(fk===PREFIX+"prem"&&a!==null&&b!==null)return prMerge(a,b);   // v76: removed-prospect tombstones, newest per name wins
@@ -2847,6 +3077,8 @@ var SYNC_CONFIG={url:"https://api.npoint.io/5b132b3a6768f39258a9"};
           var mlm=meetlogMerge(loc,rv),mlc=canon(syParse(mlm));nv=mlc===canon(syParse(rv))?rv:mlc===canon(syParse(loc))?loc:mlm;}
         if(k===PREFIX+"submitted"&&loc!==null&&rv!==null){
           var sbm=subMerge(loc,rv),sbc=canon(syParse(sbm));nv=sbc===canon(syParse(rv))?rv:sbc===canon(syParse(loc))?loc:sbm;}
+        if(k===PREFIX+"events"&&loc!==null&&rv!==null){   // v86: ALWAYS merge events so another device's whole-doc write cannot drop an event or row
+          var evm=evMerge(loc,rv),evc=canon(syParse(evm));nv=evc===canon(syParse(rv))?rv:evc===canon(syParse(loc))?loc:evm;}
         if(nv!==loc){try{if(nv===null)localStorage.removeItem(k);else localStorage.setItem(k,nv);changed=true;}catch(e){return;}}
         if(rv===null)delete sh[k];else sh[k]=syHash(rv);
         if(nv!==rv)mt[k]=Math.max(now,(+r.t||0)+1);else delete mt[k];});
