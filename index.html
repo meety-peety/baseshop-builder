@@ -1123,6 +1123,44 @@ body.tab-meet #hdr,body.tab-meet .foot,body.tab-meet #p-meet > .card.mdf{display
 #p-gt .evsave.ok{color:#7cf073}#p-gt .evsave.bad{color:#ff8a95}
 #p-gt .evhint{font-size:11.5px;color:#8c979f;margin-top:6px;line-height:1.4}
 @media(max-width:480px){#p-gt table.evt input{font-size:13px;padding:8px 4px}#p-gt table.evt th{font-size:11.5px;padding:6px 4px}#p-gt .evitem .evd{font-size:11px}}
+/* v87: Together events, Base Shop and Super Base groups and metrics */
+#p-gt .evmets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0 2px}
+#p-gt .evmet{border:1px solid #5a6872;border-radius:12px;padding:10px 12px;background:#232c33;min-width:0;color:#e6ebee}
+#p-gt .evmet span{display:block;font-size:12.5px;font-weight:700;line-height:1.25;color:#e6ebee}
+#p-gt .evmet b{display:block;font-size:30px;line-height:1.1;font-weight:800;margin-top:4px;color:#fff;font-family:var(--fn)}
+#p-gt .evmet.base{background:#1d2e3d;border-color:#4c83a8}
+#p-gt .evmet.superbase{background:#302b40;border-color:#8876ad}
+#p-gt .evuns{font-size:12.5px;color:#e3d3ad;margin-top:8px}
+#p-gt table.evt tbody[hidden],#p-gt table.evt tr[hidden]{display:none}
+#p-gt table.evt tr.evgroup th{padding:8px 10px;font-size:15px;letter-spacing:.6px;border-top:1px solid #5a6872;border-bottom:1px solid #5a6872;text-transform:none}
+#p-gt table.evt tbody:first-of-type tr.evgroup th{border-top:0}
+#p-gt table.evt tr.evgroup th span:first-child{margin-right:8px}
+#p-gt .evgcount{display:inline-block;min-width:22px;text-align:center;border:1px solid currentColor;border-radius:999px;padding:0 6px;font-size:13px;font-family:var(--fn)}
+#p-gt table.evt tbody[data-group="base"] tr.evgroup th{background:#1d2e3d;color:#b6daf1}
+#p-gt table.evt tbody[data-group="superbase"] tr.evgroup th{background:#302b40;color:#d8ccef}
+#p-gt table.evt tbody[data-group="none"] tr.evgroup th{background:#2c3033;color:#d5dade}
+#p-gt table.evt tbody[data-group="base"] tr[data-r]{background:rgba(76,131,168,.10)}
+#p-gt table.evt tbody[data-group="superbase"] tr[data-r]{background:rgba(136,118,173,.12)}
+#p-gt table.evt tr[data-r] td{vertical-align:top;padding-top:5px;padding-bottom:5px}
+#p-gt table.evt tr.evgempty td{padding:9px;text-align:center;color:#b4bec5;font-size:12.5px;border-bottom:1px solid #3a4650}
+#p-gt .evtags{margin-top:4px;display:flex;flex-wrap:wrap;gap:4px}
+#p-gt .evtags:empty{display:none}
+#p-gt .evteam{display:inline-flex;align-items:center;gap:4px;border:1px solid #6b7882;border-radius:6px;padding:2px 7px;font-size:11.5px;line-height:1.3;font-weight:800;color:#e6ebee;background:#2c3033;max-width:100%;white-space:normal}
+#p-gt .evteam.base{background:#1d2e3d;border-color:#4c83a8;color:#c4e1f4}
+#p-gt .evteam.superbase{background:#302b40;border-color:#8876ad;color:#e0d6f3}
+#p-gt .evteam.choice{border:0;padding:0;background:none;flex-wrap:wrap}
+#p-gt .evpick,#p-gt button.evteam.toggle{cursor:pointer;min-height:28px}
+#p-gt .evpick{border:1px solid #7b8790;border-radius:6px;background:#2b343b;color:#fff;padding:3px 7px;font-size:12px;font-weight:700}
+#p-gt .evsug{max-height:320px;overscroll-behavior:contain}
+#p-gt .evsugn{position:sticky;top:0;background:#1d2328;color:#cfd6db;font-size:11.5px;font-weight:700;padding:5px 10px;border-bottom:1px solid #3a4650;z-index:1}
+#p-gt .evsugtop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#p-gt .evsug button small{color:#c2cbd1;font-size:12px}
+#p-gt .evcount small{margin-left:4px}
+#p-gt .evcode{font-size:11px;color:#c2cbd1;font-weight:600;margin-left:auto}
+#p-gt table.evt input::placeholder,#p-gt table.evt textarea::placeholder{color:#a0abb3}
+#p-gt .evhint{color:#b4bec5;font-size:12px}
+#p-gt table.evt tr.evflash td{background:rgba(92,184,245,.18)}
+@media(max-width:480px){#p-gt .evmets{gap:6px}#p-gt .evmet{padding:8px 7px}#p-gt .evmet span{font-size:11.5px}#p-gt .evmet b{font-size:26px}#p-gt .evteam{padding:2px 4px;font-size:11px}}
 </style>
 </head>
 <body>
@@ -1306,7 +1344,7 @@ body.tab-meet #hdr,body.tab-meet .foot,body.tab-meet #p-meet > .card.mdf{display
 <script>
 // ==== APP VERSION: on EVERY deploy bump APP_VERSION here AND "v" in version.json to the same new value. ====
 // The app compares them on open / when it comes back to the foreground and reloads itself once if they differ (fixes stale phone Home Screen copies).
-var APP_VERSION="2026.12.28-86";
+var APP_VERSION="2026.12.28-87";
 // ==== CLOUD SYNC: every device syncs all bs-v1:* keys with one public no-auth JSON bin (npoint.io). No tokens/keys anywhere. ====
 // Prefix bs-v1: (NOT nn-v1:) so this app's localStorage never overlaps the fitness app, including if both were ever served from one origin.
 var SYNC_CONFIG={url:"https://api.npoint.io/5b132b3a6768f39258a9"};
@@ -2802,49 +2840,242 @@ var SYNC_CONFIG={url:"https://api.npoint.io/5b132b3a6768f39258a9"};
   function evSort(a,b){return String(b.date||"").localeCompare(String(a.date||""))||(+b.u||0)-(+a.u||0);}
   function evClean(s){return String(s==null?"":s).replace(/\s+/g," ").trim().slice(0,80);}
   function evCommit(d){EV.pend=true;setJ("events",d);}
-  // name suggestions: people already in the store (bs-v1:people, else the attendance roster), with their MD and SMD when known
+  // v87: every recruit and team member across all team lists, de-duplicated by WFG code
   function evStrip(s){return String(s||"").replace(/\s*\((MD|SMD|EMD|CEO MD)\)\s*$/i,"").trim();}
-  function evLabel(s){s=String(s||"");return /^saurabh nair\b/i.test(s.trim())?s.replace(/saurabh nair/i,"Mandeep Bal"):s;}
+  var EV_DISPLAY={"27TLGC":"Mandeep Bal"},EV_SOURCE={"27TLGC":"Saurabh Nair"};   // same mapping as display_names.py
+  var EV_TEAM_OVR={"32BSZC":"superbase","369BDC":"superbase","30CRMC":"superbase","2988TC":"base","262SPC":"base"};
+  function evNorm(s){s=String(s==null?"":s).toLowerCase();if(s.normalize)s=s.normalize("NFD").replace(/[\u0300-\u036f]/g,"");return s.replace(/\s+/g," ").trim();}
+  function evLabel(s){s=String(s||"").trim();var m=s.match(/^(.*?)\s*(\([^)]*\))$/),base=m?m[1].trim():s,suf=m?" "+m[2]:"";
+    Object.keys(EV_SOURCE).forEach(function(c){if(evNorm(base)===evNorm(EV_SOURCE[c]))s=EV_DISPLAY[c]+suf;});return s;}
+  function evName(s){s=evClean(s);if(!s)return "";if(s===s.toUpperCase()||s===s.toLowerCase())s=s.toLowerCase().replace(/(^|[\s-])([a-z])/g,function(m,a,b){return a+b.toUpperCase();});return s;}
+  function evMd(s){if(!s||typeof s!=="string")return "";s=evClean(s);if(!s||/^unknown$/i.test(s)||/^recruiter:/i.test(s))return "";return evStrip(evLabel(s));}
+  var EVPC={sig:null,list:[]};
+  var EV_SRC_KEYS=["people","attendance_roster","recruits","licensed","mdstats","mds","upcoming","admin","certs","licences","llqpreport","attendance_md_overrides"];
   function evPeople(){
-    var out=[],seen={},P=getJ("people",null),R=getJ("attendance_roster",null);
-    var SMD={base:"Harpreet Singh",superbase:"Sunchandan Singh"};
-    function add(name,aka,team,md,mdOk){
-      name=evClean(evLabel(name));if(!name)return;var k=name.toLowerCase();if(seen[k])return;seen[k]=1;
-      out.push({n:name,aka:(aka||[]).map(function(x){return evClean(evLabel(x));}).filter(Boolean),md:mdOk?evStrip(evLabel(md)):"",smd:SMD[team]||""});
+    var sig=EV_SRC_KEYS.map(function(k){try{return localStorage.getItem(PREFIX+k)||"";}catch(e){return "";}}).join("\u0001");
+    if(EVPC.sig===sig)return EVPC.list;
+    var arr=function(x){return Array.isArray(x)?x:[];};
+    var obj=function(x){return x&&typeof x==="object"&&!Array.isArray(x)?x:{};};
+    var P=obj(getJ("people",null)),R=obj(getJ("attendance_roster",null)),RC=obj(getJ("recruits",null)),L=obj(getJ("licensed",null)),MS=obj(getJ("mdstats",null));
+    var UP=obj(getJ("upcoming",null)),AD=obj(getJ("admin",null)),LL=obj(getJ("llqpreport",null)),MO=obj(obj(getJ("attendance_md_overrides",null)).o);
+    var neverNames={},out=[],byId={},byCode={},merged=Object.assign({},obj(R.merged),obj(P.merged));
+    function hasName(e,n){n=evNorm(n);return !!n&&(evNorm(e.n)===n||e.all.some(function(x){return evNorm(x)===n;}));}
+    function add(p,team,md,info){
+      if(!p||typeof p!=="object"||p.del||p.deleted)return;
+      var name=evName(typeof p.name==="string"?p.name:"");if(!name)return;
+      info=info||{};
+      var id=String(p.id||""),code=String(p.code||"").trim().toUpperCase();
+      if(id&&merged[id])id=String(merged[id]);
+      if(!code&&id&&/^(?:\d[A-Z0-9]{5}|F3Q3Q)$/.test(id.toUpperCase()))code=id.toUpperCase();
+      var keys=[];[code,id].forEach(function(x){x=String(x||"").toUpperCase();if(x&&keys.indexOf(x)<0)keys.push(x);});
+      var e=code?(byCode[code]||null):null;
+      if(!e)keys.forEach(function(k){var x=byId[k];if(!e&&x&&(!code||!x.code||x.code===code))e=x;});
+      var al=arr(p.aka).filter(function(x){return typeof x==="string"&&x.trim();});
+      if(typeof p.wfg_name==="string"&&p.wfg_name.trim())al.push(p.wfg_name);
+      if(!e){
+        var cand=(p.never_merge||neverNames[evNorm(name)])?[]:out.filter(function(x){
+          if(code&&x.code)return false;
+          if(x.neverMerge)return false;
+          if(info.primary&&x.primary)return false;
+          return hasName(x,name)||al.some(function(a){return hasName(x,a);});
+        });
+        if(cand.length>=1&&(cand.length===1||!code))e=cand[0];
+      }
+      if(!e&&!info.primary&&neverNames[evNorm(name)]){
+        var same=out.filter(function(x){return evNorm(x.n)===evNorm(name)&&(!code||!x.code||x.code===code);});
+        if(same.length===1)e=same[0];
+      }
+      if(!e){e={n:name,code:code,ids:[],aka:[],all:[],team:"",md:"",mdRank:99,title:"",isMd:false,smd:"",primary:!!info.primary,neverMerge:!!p.never_merge};out.push(e);}
+      if(code&&!e.code)e.code=code;
+      keys.forEach(function(k){byId[k]=e;if(e.ids.indexOf(k)<0)e.ids.push(k);});
+      if(code)byCode[code]=e;
+      [name].concat(al).forEach(function(a){a=evClean(a);if(!a)return;if(e.all.indexOf(a)<0)e.all.push(a);if(evNorm(a)!==evNorm(e.n)&&e.aka.indexOf(a)<0)e.aka.push(a);});
+      if(!e.team&&(team==="base"||team==="superbase"))e.team=team;
+      var m=evMd(md),rank=info.rank||2;
+      if(m&&rank<e.mdRank){e.md=m;e.mdRank=rank;}
+      if(p.title&&!e.title)e.title=String(p.title);
+      if(p.status==="md"||String(p.title||"").toUpperCase()==="MD"||info.leader)e.isMd=true;
     }
-    if(P&&Array.isArray(P.people)){P.people.forEach(function(p){var u=p.upline||{};add(p.name,p.aka,p.team,u.md,u.kind==="manual"||u.kind==="md"||u.kind==="owner"||u.kind==="smd");});}
-    else if(R&&R.sections){["base","superbase"].forEach(function(t){(R.sections[t]||[]).forEach(function(p){var m=p.md_man||p.md;add(p.name,p.aka,p.team,m,m&&m!=="Unknown"&&(p.md_man||p.md_k==="md"||p.md_k==="owner"||p.md_k==="man"||p.md_k==="smd"));});});}
-    out.sort(function(a,b){return a.n.localeCompare(b.n);});return out;}
-  function evFind(name){var k=evClean(name).toLowerCase();if(!k)return null;var L=evPeople(),i;
-    for(i=0;i<L.length;i++)if(L[i].n.toLowerCase()===k)return L[i];
-    for(i=0;i<L.length;i++)if(L[i].aka.some(function(x){return x.toLowerCase()===k;}))return L[i];
-    return null;}
+    ["base","superbase"].forEach(function(t){arr(obj(R.sections)[t]).concat(arr(RC[t])).forEach(function(p){if(p&&p.never_merge&&p.name)neverNames[evNorm(p.name)]=1;});});
+    arr(P.people).forEach(function(p){var u=obj(p.upline);add(p,p.team,["manual","md","owner","man","smd"].indexOf(u.kind)>=0?u.md:"",{rank:2,primary:true});});
+    ["base","superbase"].forEach(function(t){arr(obj(R.sections)[t]).forEach(function(p){
+      var m=p.md_man||(["md","owner","man","smd"].indexOf(p.md_k)>=0?p.md:"");add(p,t,m,{rank:p.md_man?1:3});});});
+    ["base","superbase"].forEach(function(t){arr(RC[t]).forEach(function(p){add(p,t,p.upline_md,{rank:4});});});
+    ["base","superbase"].forEach(function(t){arr(L[t]).forEach(function(p){add(p,t,"",{});});});
+    ["base","superbase"].forEach(function(t){arr(MS[t]).forEach(function(p){add(p,t,"",{leader:p.title==="MD"});});});
+    ["base","superbase"].forEach(function(t){arr(obj(R.mds)[t]).forEach(function(p){add(p,t,"",{leader:p.title==="MD"});});});
+    arr(getJ("mds",[])).forEach(function(p){if(p)add({name:p.name,code:p.code,title:p.title},p.team,"",{});});
+    arr(UP.gov).concat(arr(UP.reg)).forEach(function(p){if(p)add(p,p.team,"",{});});
+    var smdTeam=function(s){s=evNorm(s);return /sunchandan/.test(s)?"superbase":/harpreet/.test(s)?"base":"";};
+    arr(obj(AD.pf).rows).concat(arr(obj(AD.td).rows)).forEach(function(p){if(p)add(p,p.team||smdTeam(p.smd),"",{});});
+    arr(getJ("certs",[])).concat(arr(getJ("licences",[]))).forEach(function(p){if(p)add({name:p.name,code:p.code},p.team,"",{});});
+    ["fresh","studying","needs_call","exams_soon","dbi","practice","exams","actions"].forEach(function(k){arr(LL[k]).forEach(function(p){if(p&&typeof p==="object")add({name:p.name,code:p.code},p.team,"",{});});});
+    // recruiters named in the recruit lists who have no entry of their own
+    ["base","superbase"].forEach(function(t){arr(RC[t]).forEach(function(p){
+      if(!p||typeof p.recruiter!=="string"||!evClean(p.recruiter))return;
+      var rn=evLabel(p.recruiter),rc=String(p.recruiter_code||"").toUpperCase();
+      if((rc&&byCode[rc])||out.some(function(x){return hasName(x,rn);}))return;
+      if(/^harpreet singh/i.test(rn))return;
+      add({name:rn,code:rc},t,"",{});
+    });});
+
+    var SMD={base:evMd(obj(R.smd)[R.host||"1298FC"])||"Harpreet Singh",superbase:evMd(obj(R.smd)[R.superbase_smd||"27RJEC"])||"Sunchandan Singh"};
+    out.forEach(function(e){
+      var code=e.code;
+      if(code&&EV_TEAM_OVR[code])e.team=EV_TEAM_OVR[code];
+      if(code==="2988TC"){e.isMd=true;e.title="MD";}
+      if(code&&EV_DISPLAY[code]){
+        [EV_SOURCE[code],e.n].forEach(function(a){if(evNorm(a)!==evNorm(EV_DISPLAY[code])&&e.aka.indexOf(a)<0)e.aka.push(a);if(e.all.indexOf(a)<0)e.all.push(a);});
+        e.n=EV_DISPLAY[code];
+      }
+      var o=null;[code].concat(e.ids).forEach(function(k){if(!k)return;Object.keys(MO).forEach(function(mk){
+        var z=MO[mk];if((mk.toUpperCase()===String(k).toUpperCase()||String(merged[mk]||"").toUpperCase()===String(k).toUpperCase())&&z&&z.md&&(!o||(+z.t||0)>(+o.t||0)))o=z;});});
+      if(o)e.md=EV_DISPLAY[String(o.md).toUpperCase()]||evMd(o.name)||e.md;
+      e.md=evMd(e.md);
+      e.smd=SMD[e.team]||"";
+      // MD column = the person's recorded upline leader, even when the attendee is an MD (e.g. Lalit Muniyal).
+      // Only an MD with no recorded upline is shown as their own MD.
+      if(!e.md&&e.isMd&&e.title!=="SMD")e.md=e.n;
+    });
+    out.sort(function(a,b){return a.n.localeCompare(b.n)||String(a.code).localeCompare(String(b.code));});
+    EVPC={sig:sig,list:out};return out;
+  }
+  function evFindAll(name){var k=evNorm(evClean(name));if(!k)return [];var L=evPeople(),m=L.filter(function(p){return p.code&&evNorm(p.code)===k;});if(m.length)return m;
+    m=L.filter(function(p){return evNorm(p.n)===k;});if(m.length)return m;
+    return L.filter(function(p){return p.aka.some(function(x){return evNorm(x)===k;});});}
+  function evFind(name){var m=evFindAll(name);return m.length?m[0]:null;}
+  function evFindUnique(name){var m=evFindAll(name);if(!m.length)return null;var a=m[0];
+    return m.every(function(p){return p.md===a.md&&p.smd===a.smd&&p.team===a.team;})?a:null;}
+  function evByCode(code){if(!code)return null;var c=String(code).toUpperCase(),L=evPeople();for(var i=0;i<L.length;i++)if(L[i].code===c)return L[i];return null;}
+  function evFilled(r){return !!(r&&!r.del&&evClean(r.a));}
+  function evRowTeam(r){if(!r)return "";if(r.team==="base"||r.team==="superbase")return r.team;
+    if(r.tm==="manual")return "";
+    var p=evByCode(r.code)||evFindUnique(r.a);return p&&p.team||"";}
+  function evTeamLabel(t){return t==="base"?"Base":t==="superbase"?"Super Base":"Choose team";}
+
   function evGrow(t){if(!t||t.tagName!=="TEXTAREA")return;t.style.height="auto";t.style.height=(t.scrollHeight+2)+"px";}
   function evGrowAll(){[].forEach.call(document.querySelectorAll("#p-gt table.evt textarea"),evGrow);}
   var EVSUG={el:null,items:[]};
   function evSugHide(){var s=$("evSug");if(s){s.classList.remove("on");s.innerHTML="";}EVSUG.el=null;}
-  function evSugShow(el){var s=$("evSug");if(!s)return;var f=el.dataset.f,q=evClean(el.value).toLowerCase(),items=[];
-    if(f==="a"){evPeople().forEach(function(p){var hay=(p.n+" "+p.aka.join(" ")).toLowerCase();if(!q||hay.indexOf(q)>=0)items.push({v:p.n,sub:[p.md?"MD: "+p.md:"",p.smd?"SMD: "+p.smd:""].filter(Boolean).join(" · "),p:p});});}
-    else{var set={};evPeople().forEach(function(p){if(p[f])set[p[f]]=1;});Object.keys(set).sort().forEach(function(n){if(!q||n.toLowerCase().indexOf(q)>=0)items.push({v:n,sub:""});});}
-    items=items.slice(0,8);if(!items.length){evSugHide();return;}
-    EVSUG.el=el;EVSUG.items=items;
-    s.innerHTML=items.map(function(it,i){return '<button type="button" role="option" data-si="'+i+'">'+esc(it.v)+(it.sub?'<small>'+esc(it.sub)+'</small>':'')+'</button>';}).join("");
-    var r=el.getBoundingClientRect(),W=Math.min(Math.max(r.width,220),window.innerWidth-12),left=Math.max(6,Math.min(r.left,window.innerWidth-W-6));
-    s.style.width=W+"px";s.style.left=left+"px";s.classList.add("on");
-    var below=window.innerHeight-r.bottom;if(below<160&&r.top>below){s.style.top="";s.style.bottom=(window.innerHeight-r.top+2)+"px";}else{s.style.bottom="";s.style.top=(r.bottom+2)+"px";}
+  function evDist(a,b){var prev=[],i,j;for(j=0;j<=b.length;j++)prev[j]=j;for(i=1;i<=a.length;i++){var cur=[i];for(j=1;j<=b.length;j++)cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a.charAt(i-1)===b.charAt(j-1)?0:1));prev=cur;}return prev[b.length];}
+  function evScore(p,q){
+    if(!q)return 1;
+    var names=[p.n].concat(p.aka).map(evNorm),code=evNorm(p.code),best=99;
+    if(code&&code===q)return 0;
+    names.forEach(function(n,ni){
+      var pen=ni?1:0,words=n.split(/[\s-]+/);
+      if(n.indexOf(q)===0)best=Math.min(best,1+pen);
+      else if(words.some(function(w){return w.indexOf(q)===0;}))best=Math.min(best,3+pen);
+      else if(n.indexOf(q)>=0)best=Math.min(best,6+pen);
+      else{var toks=q.split(/\s+/);if(toks.length>1&&toks.every(function(t){return n.indexOf(t)>=0||code.indexOf(t)===0;}))best=Math.min(best,5+pen);}
+    });
+    if(code&&code.indexOf(q)===0)best=Math.min(best,2);
+    else if(code&&q.length>=2&&code.indexOf(q)>=0)best=Math.min(best,7);
+    return best;
   }
-  function evSugPick(i){var el=EVSUG.el,it=EVSUG.items[i];if(!el||!it)return;var tr=el.closest("tr[data-r]");el.value=it.v;
-    var d=evData(),c=evGet(d,EV.sel),r=null;if(c)(c.rows||[]).forEach(function(x){if(x.id===tr.dataset.r)r=x;});
-    if(r&&!r.del){r[el.dataset.f]=evClean(it.v);
-      if(el.dataset.f==="a"&&it.p){var mdi=tr.querySelector('[data-f="md"]'),si=tr.querySelector('[data-f="smd"]');
-        if(it.p.md&&!evClean(r.md)){r.md=it.p.md;if(mdi)mdi.value=it.p.md;}
-        if(it.p.smd&&!evClean(r.smd)){r.smd=it.p.smd;if(si)si.value=it.p.smd;}}
-      r.u=Date.now();evCommit(d);}
-    evSugHide();evGrowAll();el.focus();}
-  function evSaveText(){if(EV.pend&&!SY.busy&&!SY.err&&SY.loaded&&!syGet("mt",{})[PREFIX+"events"]){EV.pend=false;EV.msg="ok";EV.at=new Date().toLocaleTimeString("en-CA",{timeZone:TZ,hour:"numeric",minute:"2-digit"});}
-    if(SY.err)return '<span class="evsave bad">Not synced yet ('+(SY.err==="upload"?"upload retrying":"offline")+'). Saved on this device.</span>';
-    if(EV.pend||syGet("mt",{})[PREFIX+"events"])return '<span class="evsave">Saving...</span>';
-    return '<span class="evsave'+(EV.msg==="ok"?" ok":"")+'">'+(EV.msg==="ok"?"Saved to cloud "+esc(EV.at)+" ET":"Changes save automatically")+'</span>';}
+  function evFuzzy(p,q){
+    var toks=q.split(/\s+/).filter(Boolean);if(!toks.length)return false;
+    return [p.n].concat(p.aka).some(function(n){var words=evNorm(n).split(/[\s-]+/);
+      return toks.every(function(t){return words.some(function(w){if(w.indexOf(t)===0)return true;if(t.length<4)return false;return evDist(t,w)<=(t.length>=6?2:1);});});});}
+  function evSearch(q){
+    q=evNorm(evClean(q));var L=evPeople(),hits=[];
+    L.forEach(function(p,i){var sc=evScore(p,q);if(sc<99)hits.push({p:p,sc:sc,i:i});});
+    if(!hits.length&&q.length>=4)L.forEach(function(p,i){if(evFuzzy(p,q))hits.push({p:p,sc:90,i:i});});
+    hits.sort(function(a,b){return a.sc-b.sc||a.i-b.i;});
+    return hits.map(function(h){return h.p;});
+  }
+  function evSugShow(el){var s=$("evSug");if(!s)return;var f=el.dataset.f,raw=evClean(el.value),q=evNorm(raw),items=[];
+    if(f==="a"){evSearch(raw).forEach(function(p){items.push({v:p.n,sub:[p.md?"MD: "+p.md:"MD: not recorded",p.smd?"SMD: "+p.smd:""].filter(Boolean).join(" · "),p:p});});}
+    else{var set={};evPeople().forEach(function(p){if(p[f])set[p[f]]=1;if(f==="md"&&p.isMd)set[p.n]=1;});Object.keys(set).sort().forEach(function(n){if(!q||evNorm(n).indexOf(q)>=0)items.push({v:n,sub:""});});}
+    if(!items.length){evSugHide();return;}
+    EVSUG.el=el;EVSUG.items=items;
+    s.innerHTML=(f==="a"?'<div class="evsugn">'+items.length+(items.length===1?" name":" names")+'</div>':'')+items.map(function(it,i){
+      var p=it.p,top=p?'<span class="evsugtop"><b>'+esc(it.v)+'</b>'+(p.team?'<span class="evteam '+p.team+'">'+evTeamLabel(p.team)+'</span>':'')+(p.code?'<span class="evcode">'+esc(p.code)+'</span>':'')+'</span>':esc(it.v);
+      return '<button type="button" role="option" data-si="'+i+'">'+top+(it.sub?'<small>'+esc(it.sub)+'</small>':'')+'</button>';}).join("");
+    var r=el.getBoundingClientRect(),W=Math.min(Math.max(r.width,f==="a"?340:220),window.innerWidth-12),left=Math.max(6,Math.min(r.left,window.innerWidth-W-6));
+    var vh=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;
+    evSugPlace();
+  }
+  function evSugPlace(){var s=$("evSug"),el=EVSUG.el;if(!s||!el)return;
+    var r=el.getBoundingClientRect(),f=el.dataset.f,W=Math.min(Math.max(r.width,f==="a"?340:220),window.innerWidth-12),left=Math.max(6,Math.min(r.left,window.innerWidth-W-6));
+    var vh=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;
+    s.style.width=W+"px";s.style.left=left+"px";s.classList.add("on");
+    var below=vh-r.bottom;if(below<160&&r.top>below){s.style.top="";s.style.bottom=(window.innerHeight-r.top+2)+"px";s.style.maxHeight=Math.max(120,Math.min(320,r.top-8))+"px";}
+    else{s.style.bottom="";s.style.top=(r.bottom+2)+"px";s.style.maxHeight=Math.max(120,Math.min(320,below-8))+"px";}
+  }
+  function evRow(d,id){var c=d&&evGet(d,EV.sel),r=null;if(c)(c.rows||[]).forEach(function(x){if(x.id===id)r=x;});return r&&!r.del?r:null;}
+  function evRowEl(id){var f=null;[].forEach.call(document.querySelectorAll("#p-gt tr[data-r]"),function(tr){if(tr.dataset.r===id)f=tr;});return f;}
+  function evApplyPerson(r,p){
+    r.a=p.n;r.md=p.md||"";r.smd=p.smd||"";r.code=p.code||"";r.team=p.team||"";r.tm="auto";
+  }
+  function evTagHtml(r){
+    var t=evRowTeam(r);
+    if(!evFilled(r)&&!t)return "";
+    var known=!!(evByCode(r.code)||evFindUnique(r.a));
+    if(!t)return '<span class="evteam choice"><button type="button" class="evpick" data-team="base">Base</button><button type="button" class="evpick" data-team="superbase">Super Base</button></span>';
+    var other=t==="base"?"superbase":"base";
+    if(known&&r.tm!=="manual")return '<span class="evteam '+t+'">'+evTeamLabel(t)+'</span>';
+    return '<button type="button" class="evteam toggle '+t+'" data-team="'+other+'" title="Switch to '+evTeamLabel(other)+'" aria-label="'+evTeamLabel(t)+', switch to '+evTeamLabel(other)+'">'+evTeamLabel(t)+' &#8646;</button>';
+  }
+  function evCounts(e){var c={base:0,superbase:0,none:0,total:0};evRows(e).forEach(function(r){if(!evFilled(r))return;var t=evRowTeam(r);if(t==="base"||t==="superbase")c[t]++;else c.none++;c.total++;});return c;}
+  function evMetricsHtml(e){var c=evCounts(e);
+    return '<div class="evmet base"><span>Base Shop attendance</span><b data-count="base">'+c.base+'</b></div>'+
+      '<div class="evmet superbase"><span>Super Base attendance</span><b data-count="superbase">'+c.superbase+'</b></div>'+
+      '<div class="evmet total"><span>Total</span><b data-count="total">'+c.total+'</b></div>';}
+  function evRefreshRow(r){
+    var tr=evRowEl(r.id);if(!tr)return;
+    ["a","md","smd"].forEach(function(f){var el=tr.querySelector('[data-f="'+f+'"]');if(el&&document.activeElement!==el)el.value=r[f]||"";else if(el&&f!=="a")el.value=r[f]||"";});
+    var tag=tr.querySelector(".evtags");if(tag)tag.innerHTML=evTagHtml(r);
+    evRegroup();
+  }
+  // move existing row elements between sections without destroying the elements in use
+  function evRegroup(){
+    var box=$("gtBody"),e=evGet(evData(),EV.sel);if(!box||!e)return;
+    var map={};evRows(e).forEach(function(r){map[r.id]=r;});
+    // keep the stored order inside each section
+    evRows(e).forEach(function(r,i){var tr=evRowEl(r.id);if(!tr)return;var t=evRowTeam(r)||"none",tb=box.querySelector('tbody[data-group="'+t+'"]');
+      if(tb&&tr.parentNode!==tb){
+        var active=document.activeElement,inside=active&&tr.contains(active),st=null,en=null;
+        if(inside&&typeof active.selectionStart==="number"){st=active.selectionStart;en=active.selectionEnd;}
+        tr.dataset.moved="1";
+        var next=null;var rows=evRows(e);
+        for(var j=i+1;j<rows.length;j++){var o=evRowEl(rows[j].id);if(o&&o.parentNode===tb){next=o;break;}}
+        EV.moving=true;
+        tb.insertBefore(tr,next);
+        if(inside){try{active.focus({preventScroll:true});if(st!==null)active.setSelectionRange(st,en);}catch(x){}}
+        EV.moving=false;
+      }
+    });
+    var c=evCounts(e),met=box.querySelector(".evmets");if(met)met.innerHTML=evMetricsHtml(e);
+    var cnt=box.querySelector(".evcount");if(cnt)cnt.innerHTML=c.total+'<small>'+(c.total===1?"attendee":"attendees")+'</small>';
+    ["base","superbase","none"].forEach(function(t){var tb=box.querySelector('tbody[data-group="'+t+'"]');if(!tb)return;
+      var n=tb.querySelectorAll("tr[data-r]").length;if(t==="none")tb.hidden=n===0;
+      var g=tb.querySelector(".evgcount");if(g)g.textContent=String(c[t]);
+      var em=tb.querySelector(".evgempty");if(em)em.hidden=n>0;});
+    var uns=box.querySelector("#evUnassigned");if(uns){uns.hidden=!c.none;uns.textContent=c.none?c.none+(c.none===1?" attendee has":" attendees have")+" no team yet. Choose Base or Super Base under the name.":"";}
+    evGrowAll();
+  }
+  function evSugPick(i){var el=EVSUG.el,it=EVSUG.items[i];if(!el||!it)return;var tr=el.closest("tr[data-r]");
+    var d=evData(),r=evRow(d,tr.dataset.r);
+    evSugHide();
+    if(r){
+      if(el.dataset.f==="a"&&it.p)evApplyPerson(r,it.p);else r[el.dataset.f]=evClean(it.v);
+      r.u=Date.now();evCommit(d);
+      ["a","md","smd"].forEach(function(f){var x=tr.querySelector('[data-f="'+f+'"]');if(x)x.value=r[f]||"";});
+      try{el.blur();}catch(x){}
+      evRefreshRow(r);evSaveUI();
+      tr.classList.add("evflash");setTimeout(function(){tr.classList.remove("evflash");},1200);
+      var rc=tr.getBoundingClientRect();if(rc.top<0||rc.bottom>window.innerHeight-90){try{tr.scrollIntoView({block:"center",behavior:"smooth"});}catch(x){}}
+    }
+  }
+  function evSaveText(){
+    var pending=!!syGet("mt",{})[PREFIX+"events"];
+    if(EV.pend&&!SY.err&&SY.loaded&&!pending){EV.pend=false;EV.msg="ok";EV.at=new Date().toLocaleTimeString("en-CA",{timeZone:TZ,hour:"numeric",minute:"2-digit"});}
+    if(SY.err)return '<span class="evsave bad" role="status">Not synced yet ('+(SY.err==="upload"?"upload retrying":"offline")+'). Saved on this device.</span>';
+    if(pending)return '<span class="evsave" role="status">Saving...</span>';
+    return '<span class="evsave'+(EV.msg==="ok"?" ok":"")+'" role="status">'+(EV.msg==="ok"?"Saved to cloud "+esc(EV.at)+" ET":"Changes save automatically")+'</span>';}
+  function evSaveUI(){var box=$("gtBody"),sv=box&&box.querySelector(".evsave");if(!sv)return;var h=evSaveText();if(sv.outerHTML!==h)sv.outerHTML=h;}
+
   function evTypeButtons(cur,attr){return '<div class="evtypes">'+EV_TYPES.map(function(t,i){return '<button type="button" '+attr+'="'+esc(t)+'" class="'+(t===cur?"on":"")+'" aria-pressed="'+(t===cur)+'">'+esc(t)+'</button>';}).join("")+'</div>';}
   function renderGt(){
     var box=$("gtBody");if(!box)return;
@@ -2861,27 +3092,34 @@ var SYNC_CONFIG={url:"https://api.npoint.io/5b132b3a6768f39258a9"};
       EV_TYPES.map(function(t){var n=all.filter(function(e){return e.type===t;}).length;return '<button type="button" class="evchip'+(EV.filter===t?" on":"")+'" data-ef="'+esc(t)+'">'+esc(t)+'<small>'+n+'</small></button>';}).join("")+'</div>';
     if(!list.length){h+='<div class="evempty">'+(all.length?"No "+esc(EV.filter)+" events yet.":"No events yet. Tap + New event to create your first event.")+'</div>';}
     else{h+='<div class="evlist" role="listbox" aria-label="Events">'+list.map(function(e){var on=cur&&e.id===cur.id;return '<button type="button" role="option" aria-selected="'+!!on+'" class="evitem'+(on?" on":"")+'" data-ev="'+esc(e.id)+'"><span class="evn">'+(on?"&#9656; ":"")+esc(e.name)+'</span><span class="evtag t'+evTypeIx(e.type)+'">'+esc(e.type)+'</span><span class="evd">'+esc(evDate(e.date))+'</span></button>';}).join("")+'</div>';}
-    if(cur){var rows=evRows(cur);
+    if(cur){var rows=evRows(cur),counts=evCounts(cur);
       h+='<div class="evcur"><div class="evcurtop"><div style="min-width:0;flex:1 1 200px"><div class="evl" style="font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:#9fd6f8">Now tracking</div><div class="evcurname">'+esc(cur.name)+'</div><div class="evcurmeta"><span class="evtag t'+evTypeIx(cur.type)+'">'+esc(cur.type)+'</span><span>'+esc(evDate(cur.date))+'</span></div></div>'+
-        '<div class="evcount">'+rows.length+'<small>'+(rows.length===1?"attendee":"attendees")+'</small></div></div>'+
+        '<div class="evcount">'+counts.total+'<small>'+(counts.total===1?"attendee":"attendees")+'</small></div></div>'+
+        '<div class="evmets">'+evMetricsHtml(cur)+'</div><div class="evuns" id="evUnassigned"'+(counts.none?'':' hidden')+'>'+esc(counts.none?counts.none+(counts.none===1?" attendee has":" attendees have")+" no team yet. Choose Base or Super Base under the name.":"")+'</div>'+
         '<div class="evacts"><button type="button" class="evbtn sec sm" id="evEdit">Edit event</button><button type="button" class="evbtn danger sm" id="evDel">Delete event</button></div>'+
-        '<div class="evtblwrap"><table class="evt"><colgroup><col><col><col><col style="width:38px"></colgroup><thead><tr><th>Attendee</th><th>MD</th><th>SMD</th><th class="evx"></th></tr></thead><tbody>';
-      if(!rows.length)h+='<tr class="evnone"><td colspan="4">No attendees yet. Tap + Add attendee.</td></tr>';
-      rows.forEach(function(r){h+='<tr data-r="'+esc(r.id)+'">'+
-        '<td><textarea data-f="a" rows="1" autocomplete="off" autocapitalize="words" placeholder="Name" aria-label="Attendee">'+esc(r.a)+'</textarea></td>'+
-        '<td><textarea data-f="md" rows="1" autocomplete="off" autocapitalize="words" placeholder="MD" aria-label="MD">'+esc(r.md)+'</textarea></td>'+
-        '<td><textarea data-f="smd" rows="1" autocomplete="off" autocapitalize="words" placeholder="SMD" aria-label="SMD">'+esc(r.smd)+'</textarea></td>'+
-        '<td class="evx"><button type="button" data-rd="'+esc(r.id)+'" aria-label="Delete row" title="Delete row">&times;</button></td></tr>';});
-      var ppl=evPeople(),mds={},smds={};ppl.forEach(function(p){if(p.md)mds[p.md]=1;if(p.smd)smds[p.smd]=1;});
-      h+='</tbody></table></div><datalist id="evPeopleDL">'+ppl.map(function(p){return '<option value="'+esc(p.n)+'">';}).join("")+'</datalist>'+
-        '<datalist id="evMdDL">'+Object.keys(mds).sort().map(function(n){return '<option value="'+esc(n)+'">';}).join("")+'</datalist>'+
-        '<datalist id="evSmdDL">'+Object.keys(smds).sort().map(function(n){return '<option value="'+esc(n)+'">';}).join("")+'</datalist>'+
+        '<div class="evtblwrap"><table class="evt"><colgroup><col><col><col><col style="width:38px"></colgroup><thead><tr><th>Attendee</th><th>MD</th><th>SMD</th><th class="evx"></th></tr></thead>';
+      [["base","Base Shop"],["superbase","Super Base"],["none","New attendees and guests"]].forEach(function(g){
+        var t=g[0],gr=rows.filter(function(r){return (evRowTeam(r)||"none")===t;});
+        h+='<tbody data-group="'+t+'"'+(t==="none"&&!gr.length?' hidden':'')+'><tr class="evgroup"><th colspan="4" scope="rowgroup"><span>'+g[1]+'</span><span class="evgcount">'+counts[t]+'</span></th></tr>'+
+          '<tr class="evgempty"'+(gr.length?' hidden':'')+'><td colspan="4">No attendees yet</td></tr>';
+        gr.forEach(function(r){h+='<tr data-r="'+esc(r.id)+'">'+
+          '<td><textarea data-f="a" rows="1" autocomplete="off" autocapitalize="words" placeholder="Name or code" aria-label="Attendee">'+esc(r.a)+'</textarea><div class="evtags">'+evTagHtml(r)+'</div></td>'+
+          '<td><textarea data-f="md" rows="1" autocomplete="off" autocapitalize="words" placeholder="MD" aria-label="MD">'+esc(r.md)+'</textarea></td>'+
+          '<td><textarea data-f="smd" rows="1" autocomplete="off" autocapitalize="words" placeholder="SMD" aria-label="SMD">'+esc(r.smd)+'</textarea></td>'+
+          '<td class="evx"><button type="button" data-rd="'+esc(r.id)+'" aria-label="Delete row" title="Delete row">&times;</button></td></tr>';});
+        h+='</tbody>';
+      });
+      h+='</table></div>'+
         '<div class="evfoot"><button type="button" class="evbtn" id="evAdd">+ Add attendee</button>'+evSaveText()+'</div>'+
-        '<div class="evsug" id="evSug" role="listbox"></div><div class="evhint">Pick a name from the suggestions to fill MD and SMD when known, or type any name. Tap a cell to edit it.</div></div>';
+        '<div class="evsug" id="evSug" role="listbox"></div><div class="evhint">Start typing a name or code and pick a person to fill MD, SMD and team. You can also type any name. Empty rows are not counted.</div></div>';
     }
     box.innerHTML=h;evSugHide();evGrowAll();
   }
   function evCurId(){return EV.sel;}
+  function evUpdateCounters(){var box=$("gtBody"),e=evGet(evData(),EV.sel);if(!box||!e)return;var c=evCounts(e),met=box.querySelector(".evmets");if(met)met.innerHTML=evMetricsHtml(e);
+    var cnt=box.querySelector(".evcount");if(cnt)cnt.innerHTML=c.total+'<small>'+(c.total===1?"attendee":"attendees")+'</small>';
+    ["base","superbase","none"].forEach(function(t){var g=box.querySelector('tbody[data-group="'+t+'"] .evgcount');if(g)g.textContent=String(c[t]);});
+    var uns=box.querySelector("#evUnassigned");if(uns){uns.hidden=!c.none;uns.textContent=c.none?c.none+(c.none===1?" attendee has":" attendees have")+" no team yet. Choose Base or Super Base under the name.":"";}}
   function evGet(d,id){var f=null;(d.events||[]).forEach(function(e){if(e&&e.id===id&&!e.del)f=e;});return f;}
   (function(){
     var box=$("gtBody");if(!box)return;
@@ -2903,28 +3141,57 @@ var SYNC_CONFIG={url:"https://api.npoint.io/5b132b3a6768f39258a9"};
       if(b.id==="evEdit"){var d1=evData(),c1=evGet(d1,EV.sel);if(c1){EV.form={id:c1.id,name:c1.name,date:c1.date,type:c1.type};renderGt();var n1=$("evName");if(n1)n1.focus();}return;}
       if(b.id==="evDel"){var d2=evData(),c2=evGet(d2,EV.sel);if(!c2)return;if(!confirm('Delete the event "'+c2.name+'" and its attendance?'))return;c2.del=1;c2.du=Date.now();evCommit(d2);EV.sel="";evSaveSel();renderGt();return;}
       if(b.id==="evAdd"){var d3=evData(),c3=evGet(d3,EV.sel);if(!c3)return;c3.rows=c3.rows||[];var nr={id:evId("r"),a:"",md:"",smd:"",u:Date.now()};c3.rows.push(nr);evCommit(d3);renderGt();
-        var inp=box.querySelector('tr[data-r="'+nr.id+'"] input[data-f="a"]');if(inp)inp.focus();return;}
+        var newRow=evRowEl(nr.id),inp=newRow&&newRow.querySelector('[data-f="a"]');if(inp){inp.focus({preventScroll:true});try{newRow.scrollIntoView({block:"center"});}catch(x){}evSugHide();}return;}
+      if(b.dataset.team){var bt=b.closest("tr[data-r]"),dt=evData(),rt=bt&&evRow(dt,bt.dataset.r);if(!rt)return;
+        var oldT=evRowTeam(rt),newT=b.dataset.team,teamSmd={base:"Harpreet Singh",superbase:"Sunchandan Singh"};
+        rt.team=newT;rt.tm="manual";
+        if(!evClean(rt.smd)||rt.smd===teamSmd[oldT])rt.smd=teamSmd[newT]||"";
+        rt.u=Date.now();evCommit(dt);evRefreshRow(rt);evSaveUI();return;}
       if(b.dataset.rd){var d4=evData(),c4=evGet(d4,EV.sel);if(!c4)return;var rr=null;(c4.rows||[]).forEach(function(r){if(r.id===b.dataset.rd)rr=r;});if(!rr)return;
         if((rr.a||rr.md||rr.smd)&&!confirm("Delete this attendee row?"))return;rr.del=1;rr.du=Date.now();evCommit(d4);renderGt();return;}
     });
-    function rowEdit(e,done){var inp=e.target;if(!inp||!inp.dataset||!inp.dataset.f||(inp.tagName!=="INPUT"&&inp.tagName!=="TEXTAREA"))return;var tr=inp.closest("tr[data-r]");if(!tr)return;
-      var d=evData(),c=evGet(d,EV.sel);if(!c)return;var r=null;(c.rows||[]).forEach(function(x){if(x.id===tr.dataset.r)r=x;});if(!r||r.del)return;
-      var v=String(inp.value||"").slice(0,80);if(done)v=evClean(v);
-      if(r[inp.dataset.f]===v&&!(done&&inp.dataset.f==="a"))return;
-      r[inp.dataset.f]=v;r.u=Date.now();
-      if(done&&inp.dataset.f==="a"){var p=evFind(v);if(p){var mdi=tr.querySelector('[data-f="md"]'),si=tr.querySelector('[data-f="smd"]');
-        if(p.md&&!evClean(r.md)){r.md=p.md;if(mdi)mdi.value=p.md;}
-        if(p.smd&&!evClean(r.smd)){r.smd=p.smd;if(si)si.value=p.smd;}}}
-      evCommit(d);
-      var sv=box.querySelector(".evsave");if(sv){sv.textContent="Saving...";sv.className="evsave";}
+    function rowEdit(e,done){var inp=e.target;if(EV.moving)return;if(!inp||!inp.dataset||!inp.dataset.f||(inp.tagName!=="INPUT"&&inp.tagName!=="TEXTAREA"))return;var tr=inp.closest("tr[data-r]");if(!tr)return;
+      var d=evData(),r=evRow(d,tr.dataset.r);if(!r)return;
+      var f=inp.dataset.f,before=JSON.stringify(r);
+      var v=String(inp.value||"").replace(/[\r\n]+/g," ").slice(0,80);if(done)v=evClean(v);
+      if(f==="a"){
+        if(r.a!==v){
+          r.a=v;
+          // A different attendee name: drop the automatic details of the previously chosen person.
+          if(r.tm==="auto"||r.code){r.code="";r.team="";r.tm="";r.md="";r.smd="";}
+        }
+        if(done&&v){var p=evFindUnique(v);
+          if(p&&(r.code!==(p.code||"")||r.tm!=="auto") && !(r.tm==="manual"&&r.a===p.n)){
+            if(!r.code){
+              var keepMd=evClean(r.md),keepSmd=evClean(r.smd),keepTeam=r.tm==="manual"?r.team:"";
+              evApplyPerson(r,p);
+              if(keepMd)r.md=keepMd;
+              if(keepSmd)r.smd=keepSmd;
+              if(keepTeam){r.team=keepTeam;r.tm="manual";}
+            }
+          }
+        }
+      }else if(r[f]!==v)r[f]=v;
+      if(JSON.stringify(r)===before){if(done){inp.value=r[f]||"";}return;}
+      r.u=Date.now();evCommit(d);
+      var tag=tr.querySelector(".evtags");if(tag)tag.innerHTML=evTagHtml(r);
+      // regroup after the current click finishes, so a click on another control is not lost
+      if(done&&f==="a"){["md","smd"].forEach(function(k){var x=tr.querySelector('[data-f="'+k+'"]');if(x)x.value=r[k]||"";});
+        var rr=r;setTimeout(function(){if(document.contains(tr)){var latest=evRow(evData(),rr.id);if(latest)evRefreshRow(latest);}},0);}
+      else evUpdateCounters();
+      evSaveUI();
     }
     box.addEventListener("input",function(e){rowEdit(e,false);if(e.target&&e.target.dataset&&e.target.dataset.f){evGrow(e.target);evSugShow(e.target);}});
-    box.addEventListener("focusin",function(e){if(e.target&&e.target.dataset&&e.target.dataset.f)evSugShow(e.target);});
+    box.addEventListener("focusin",function(e){if(EV.moving)return;if(e.target&&e.target.dataset&&e.target.dataset.f)evSugShow(e.target);});
     box.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.dataset&&e.target.dataset.f){e.preventDefault();evSugHide();e.target.blur();}});
     box.addEventListener("mousedown",function(e){var b=e.target.closest("#evSug button");if(b){e.preventDefault();evSugPick(+b.dataset.si);}});
-    window.addEventListener("resize",function(){if(tab==="gt")evGrowAll();});
+    window.addEventListener("resize",function(){if(tab==="gt"){evGrowAll();evSugPlace();}});
+    window.addEventListener("scroll",function(e){if(tab==="gt"&&EVSUG.el&&!(e.target&&e.target.id==="evSug"))evSugPlace();},true);
     box.addEventListener("change",function(e){rowEdit(e,true);});
-    box.addEventListener("focusout",function(e){rowEdit(e,true);setTimeout(function(){if(!EVSUG.el||document.activeElement!==EVSUG.el)evSugHide();},150);});
+    box.addEventListener("focusout",function(e){if(EV.moving)return;rowEdit(e,true);setTimeout(function(){
+      if(!EVSUG.el||document.activeElement!==EVSUG.el)evSugHide();
+      if(EV.stale&&tab==="gt"){var ae=document.activeElement;if(!ae||!box.contains(ae)||(ae.tagName!=="INPUT"&&ae.tagName!=="TEXTAREA"&&ae.tagName!=="SELECT")){EV.stale=false;renderGt();}}
+    },150);});
   })();
   var tab="meet",TABS={meet:renderMeet,cert:renderCert,up:renderUp,rec:renderRec,lic:renderLic,md:renderMd,trends:renderPR,tview:renderTV,lb:renderLb,gt:renderGt,adm:renderAdm,att:renderAtt};
   function show(t){t=t||"";var retired=t==="agenda"||t==="gold"||t==="cold";if(t==="goal"||t==="main"||retired)t="meet";   /* #goal / #main open the Goal tab; old Agenda / Prospects hashes land there too */
@@ -3101,9 +3368,9 @@ var SYNC_CONFIG={url:"https://api.npoint.io/5b132b3a6768f39258a9"};
         clearTimeout(SY.retry);SY.retry=setTimeout(function(){if(!document.hidden)syncNow();},Math.min(60000,10000*SY.fails));})
       .then(function(){SY.busy=false;syUI();if(changed||(SY.err&&!SY.loaded&&(tab==="lic"||tab==="cert"||tab==="up"||tab==="att")))syRerender();if(SY.again){SY.again=false;return syncNow();}});
   }
-  function syRerender(){var ae=document.activeElement;if(ae&&(ae.tagName==="INPUT"||ae.tagName==="TEXTAREA"||ae.tagName==="SELECT"))return;show(tab);}
+  function syRerender(){var ae=document.activeElement;if(typeof tab!=="undefined"&&tab==="gt"&&typeof EV!=="undefined"){if(ae&&(ae.tagName==="INPUT"||ae.tagName==="TEXTAREA"||ae.tagName==="SELECT"))EV.stale=true;}if(ae&&(ae.tagName==="INPUT"||ae.tagName==="TEXTAREA"||ae.tagName==="SELECT"))return;show(tab);}
   function ago(iso){var s=Math.round((Date.now()-new Date(iso))/1000);return s<60?"just now":s<3600?Math.round(s/60)+" min ago":Math.round(s/3600)+" h ago";}
-  function syUI(){if(typeof AT==="object"&&AT&&AT.pend&&!SY.busy&&!SY.err&&SY.loaded&&!syGet("mt",{})[PREFIX+"attendance"]&&!syGet("mt",{})[PREFIX+"attendance_md_overrides"]&&!syGet("mt",{})[PREFIX+"attendance_recruiter_overrides"]){AT.pend=false;var d=new Date();AT.ok="✓ Saved to cloud "+d.toLocaleTimeString("en-CA",{timeZone:TZ,hour:"numeric",minute:"2-digit"})+" ET";}if(typeof attSaveUI==="function")attSaveUI();var at=syGet("at",null);$("appVer").textContent="App v"+APP_VERSION+(SY.err==="upload"?" · ☁️ loaded, upload retrying":SY.err?" · ☁️ offline, showing saved data · retrying":at?" · ☁️ synced "+ago(at):" · ☁️ syncing…");}
+  function syUI(){if(typeof evSaveUI==="function")try{evSaveUI();}catch(e){}if(typeof AT==="object"&&AT&&AT.pend&&!SY.busy&&!SY.err&&SY.loaded&&!syGet("mt",{})[PREFIX+"attendance"]&&!syGet("mt",{})[PREFIX+"attendance_md_overrides"]&&!syGet("mt",{})[PREFIX+"attendance_recruiter_overrides"]){AT.pend=false;var d=new Date();AT.ok="✓ Saved to cloud "+d.toLocaleTimeString("en-CA",{timeZone:TZ,hour:"numeric",minute:"2-digit"})+" ET";}if(typeof attSaveUI==="function")attSaveUI();var at=syGet("at",null);$("appVer").textContent="App v"+APP_VERSION+(SY.err==="upload"?" · ☁️ loaded, upload retrying":SY.err?" · ☁️ offline, showing saved data · retrying":at?" · ☁️ synced "+ago(at):" · ☁️ syncing…");}
   $("syNow").addEventListener("click",function(){$("appVer").textContent="Syncing…";syncNow();});
 
   // ---- self-update: version.json vs APP_VERSION; reload once per new version (sessionStorage guard). Never touches localStorage. ----
