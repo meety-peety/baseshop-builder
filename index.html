@@ -1092,6 +1092,7 @@ body.tab-meet #hdr,body.tab-meet .foot,body.tab-meet #p-meet > .card.mdf{display
 #p-gt .evtag.t0{background:rgba(22,236,6,.12);border-color:#3d9a36;color:#8df09b}
 #p-gt .evtag.t1{background:rgba(245,196,81,.14);border-color:#a8842f;color:#f5c451}
 #p-gt .evtag.t2{background:rgba(22,236,6,.12);border-color:#3d9a36;color:#7cf073}
+#p-gt .evtag.t3{background:rgba(83,190,184,.12);border-color:#438f8b;color:#8bd4ce}
 #p-gt .evempty{border:1px dashed #4a5963;border-radius:12px;padding:14px;text-align:center;color:#aab4bb;font-size:13.5px}
 #p-gt .evcur{border:2px solid #3d9a36;border-radius:16px;background:#1b2329;padding:12px;margin:0 0 10px}
 #p-gt .evcurtop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap}
@@ -1431,7 +1432,7 @@ body.tab-meet #hdr,body.tab-meet .foot,body.tab-meet #p-meet > .card.mdf{display
 <script>
 // ==== APP VERSION: on EVERY deploy bump APP_VERSION here AND "v" in version.json to the same new value. ====
 // The app compares them on open / when it comes back to the foreground and reloads itself once if they differ (fixes stale phone Home Screen copies).
-var APP_VERSION="2026.12.28-89";
+var APP_VERSION="2026.12.28-90";
 // ==== CLOUD SYNC: every device syncs all bs-v1:* keys with one public no-auth JSON bin (npoint.io). No tokens/keys anywhere. ====
 // Prefix bs-v1: (NOT nn-v1:) so this app's localStorage never overlaps the fitness app, including if both were ever served from one origin.
 var SYNC_CONFIG={url:"https://api.npoint.io/5b132b3a6768f39258a9"};
@@ -2915,7 +2916,7 @@ var SYNC_CONFIG={url:"https://api.npoint.io/5b132b3a6768f39258a9"};
   // Store key bs-v1:events (app-owned; written only by this page through setJ + cloud sync, write_key.py refuses it):
   //   {"v":1,"events":[{id,name,date:"YYYY-MM-DD",type,u,del?,du?,rows:[{id,a,md,smd,u,del?,du?}]}]}
   // Deletes are tombstones (del:1) so a delete on one device is not undone by another device's older copy.
-  var EV_TYPES=["Team Get-together","Convention","Boot Camp"];
+  var EV_TYPES=["Team Get-together","Convention","Boot Camp","Office Events"];
   var EV={filter:"all",sel:(function(){try{return localStorage.getItem("bs-ui:ev")||"";}catch(e){return "";}})(),form:null,msg:"",pend:false};
   function evSaveSel(){try{if(EV.sel)localStorage.setItem("bs-ui:ev",EV.sel);else localStorage.removeItem("bs-ui:ev");}catch(e){}}
   function evId(p){return p+"_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,7);}
