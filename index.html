@@ -1319,6 +1319,28 @@ body.tab-meet #hdr,body.tab-meet .foot,body.tab-meet #p-meet > .card.mdf{display
  #p-gt table.evt tr[data-r] td.evx{width:26px;min-width:0}
  #p-gt table.evt tr[data-r],#p-gt table.evt thead tr{grid-template-columns:minmax(0,1.4fr) minmax(0,1.08fr) minmax(0,1.08fr) 26px}
 }
+/* v92: EMD Factory next steps, one line per Upcoming row */
+#p-up .upt.hasnext td,#p-up .upt.hasnext th{white-space:nowrap}
+#p-up .upt.hasnext .nm2,#p-up .upt.hasnext .nm2 small.wn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+#p-up .upt.hasnext .nm2 small.wn{display:inline;margin-left:6px}
+#p-up .upt td.upnext{font-size:12px;font-weight:600;color:#e6ebee}
+#p-up .upt .upnextline{display:flex;align-items:center;gap:8px;white-space:nowrap}
+#p-up .upt .upact{color:#e6ebee}
+#p-up .upt .upowner{color:#aebbc3;font-weight:600}
+#p-up .upt .upowner:before{content:"·";margin-right:8px;color:#71808a}
+#p-up .upt.hasnext .dte{display:inline}
+#p-up .upt.hasnext .chip.blk{display:inline-block;margin:0 0 0 4px}
+#p-up .upt.hasnext td small.raw{display:inline;margin:0 0 0 4px}
+#p-up .upt.hasnext td.md2{white-space:nowrap}
+#p-up .upt.hasnext .md2 span{display:inline;margin:0 0 0 4px}
+@media(max-width:600px){
+ #p-up .upt.hasnext{min-width:100%}
+ #p-up .upt.hasnext td,#p-up .upt.hasnext th{padding-left:5px;padding-right:5px}
+ #p-up .upt.hasnext td:first-child,#p-up .upt.hasnext th:first-child{min-width:112px;max-width:142px;box-sizing:border-box}
+ #p-up .upt.hasnext .nm2,#p-up .upt.hasnext .nm2 small.wn{max-width:130px}
+ #p-up .upt.hasnext .nm2{font-size:12px}
+ #p-up .upt.hasnext .chip.a{white-space:nowrap;max-width:none}
+}
 </style>
 </head>
 <body>
@@ -1503,7 +1525,7 @@ body.tab-meet #hdr,body.tab-meet .foot,body.tab-meet #p-meet > .card.mdf{display
 <script>
 // ==== APP VERSION: on EVERY deploy bump APP_VERSION here AND "v" in version.json to the same new value. ====
 // The app compares them on open / when it comes back to the foreground and reloads itself once if they differ (fixes stale phone Home Screen copies).
-var APP_VERSION="2026.12.28-91";
+var APP_VERSION="2026.12.31-92";
 // ==== CLOUD SYNC: every device syncs all bs-v1:* keys with one public no-auth JSON bin (npoint.io). No tokens/keys anywhere. ====
 // Prefix bs-v1: (NOT nn-v1:) so this app's localStorage never overlaps the fitness app, including if both were ever served from one origin.
 var SYNC_CONFIG={url:"https://api.npoint.io/5b132b3a6768f39258a9"};
@@ -2309,7 +2331,16 @@ var SYNC_CONFIG={url:"https://api.npoint.io/5b132b3a6768f39258a9"};
     function A(x){return Array.isArray(x)?x:[];}
     var gov=A(U.gov).filter(function(p){return p&&!upIsLic(p,S);}),reg=A(U.reg).filter(function(p){return p&&!upIsLic(p,S);});
     function team(a,t){return a.filter(function(p){return (p.team==="superbase"?"superbase":"base")===t;});}
-    function nmCell(p){return '<td><div class="nm2">'+esc(p.name)+(p.wfg_name?'<small class="wn">MyWFG: '+esc(p.wfg_name)+'</small>':'')+'</div></td>';}
+    function nmCell(p){return '<td><div class="nm2" title="'+esc(p.name+(p.wfg_name?' (MyWFG: '+p.wfg_name+')':''))+'">'+esc(p.name)+(p.wfg_name?'<small class="wn">MyWFG: '+esc(p.wfg_name)+'</small>':'')+'</div></td>';}
+    function nextCell(p){
+      if(!p.next_step)return '<td class="upnext"><span class="mut">—</span></td>';
+      var meta=[p.next_step_owner,p.next_step_status].filter(Boolean).join(' · ');
+      var full=[p.next_step,meta].filter(Boolean).join(' · ');
+      var st=String(p.next_step_status||''),cls=st.toLowerCase()==='pending'?'a':st.toLowerCase()==='in progress'?'g':'n';
+      return '<td class="upnext" title="'+esc(full)+'"><div class="upnextline"><span class="upact">'+esc(p.next_step)+'</span>'+
+        (p.next_step_owner?'<span class="upowner">'+esc(p.next_step_owner)+'</span>':'')+
+        (st?'<span class="chip '+cls+'">'+esc(st)+'</span>':'')+'</div></td>';
+    }
     function cdCell(p){return p.code?'<td class="cdv'+(p.code_src==="MyWFG"?'':' dbi')+'" title="'+(p.code_src==="MyWFG"?'Confirmed on MyWFG':'From DBI Hub, not found in the MyWFG exports')+'">'+esc(p.code)+'</td>':'<td class="cdv na">—</td>';}
     // Section 1: government exams. Upcoming (soonest first), then date passed (most recent first), then no date.
     function govSort(a){return a.slice().sort(function(x,y){var a1=upDue(x),b1=upDue(y);if(a1.k!==b1.k)return a1.k-b1.k;if(a1.k===0)return a1.n-b1.n;if(a1.k===1)return b1.n-a1.n;return String(x.name).localeCompare(String(y.name));});}
@@ -2323,8 +2354,11 @@ var SYNC_CONFIG={url:"https://api.npoint.io/5b132b3a6768f39258a9"};
     function yn(v){return '<td class="yn '+(v?'y':'n')+'">'+(v?'Y':'N')+'</td>';}
     function regRow(p){var dt=upDate(p.exam_date);return '<tr>'+nmCell(p)+cdCell(p)+'<td>'+(dt?'<span class="dte">'+upShort(dt)+'</span>':'<span class="mut">—</span>')+'</td>'+yn(p.gov_fee)+yn(p.licence_approved)+'</tr>';}
     function grp(a,t,title,head,row,srt,cls,none){var r=team(a,t);
+      var hasNext=(gov.concat(reg)).some(function(p){return !!p.next_step;});
+      function withNext(html,cell,tag){if(!hasNext)return html;var end='</'+tag+'>',i=html.indexOf(end);return i<0?html:html.slice(0,i+end.length)+cell+html.slice(i+end.length);}
+      head=withNext(head,'<th class="upnexthead">Next step</th>','th');
       return '<div class="upg'+(t==="superbase"?' sb':'')+'">'+title+' <span class="pc">'+r.length+'</span>'+(t==="superbase"?'<small>Sunchandan</small>':'')+'</div>'+
-        (r.length?'<div class="card lqx '+(t==="superbase"?'sb':'base')+'"><div class="tsc"><table class="lqt2 upt '+cls+'"><thead><tr>'+head+'</tr></thead><tbody>'+srt(r).map(row).join("")+'</tbody></table></div></div>':'<div class="card lqx"><div class="none">'+none+'</div></div>');}
+        (r.length?'<div class="card lqx '+(t==="superbase"?'sb':'base')+'"><div class="tsc"><table class="lqt2 upt '+cls+(hasNext?' hasnext':'')+'"><thead><tr>'+head+'</tr></thead><tbody>'+srt(r).map(function(p){return withNext(row(p),nextCell(p),'td');}).join("")+'</tbody></table></div></div>':'<div class="card lqx"><div class="none">'+none+'</div></div>');}
     var gh='<th>Name</th><th>WFG code</th><th>Exam date</th><th>Modules passed</th>',rh='<th>Name</th><th>WFG code</th><th>Exam date</th><th class="c">Gov fee</th><th class="c">Licence<br>approved</th>';
     $("upGn").textContent=gov.length;$("upRn").textContent=reg.length;
     $("upGov").innerHTML=grp(gov,"base","Base shop",gh,govRow,govSort,"gov","No one in the exam phase")+grp(gov,"superbase","Super base",gh,govRow,govSort,"gov","No one in the exam phase");
@@ -2342,7 +2376,7 @@ var SYNC_CONFIG={url:"https://api.npoint.io/5b132b3a6768f39258a9"};
       var nf=reg.filter(function(p){return !p.gov_fee;});if(nf.length)hl.push("Gov fee not paid yet: "+nf.map(function(p){return upFirst(p.name);}).join(", ")+".");}
     if(!gov.length&&!reg.length)hl.push("Nobody in the exam or registration phase right now.");
     $("upHl").innerHTML='<ul class="lqhl">'+hl.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ul>';
-    $("upNote").textContent="From DBI Hub (Business Tracker → Licensing). Grey italic code = DBI Hub only, not found on MyWFG. Anyone licensed on MyWFG drops off automatically"+(S.ok?".":" (licensed list still loading).");
+    $("upNote").textContent="From DBI Hub (Business Tracker → Licensing)."+(gov.concat(reg).some(function(p){return !!p.next_step;})?" Next steps, owners and status are from EMD Factory.":"")+" Grey italic code = DBI Hub only, not found on MyWFG. Anyone licensed on MyWFG drops off automatically"+(S.ok?".":" (licensed list still loading).");
   }
   // Agenda and Prospects tabs are removed. These merge helpers stay so cloud sync
   // still combines bs-v1:agenda, bs-v1:meetlog, bs-v1:warm and bs-v1:prem and does not clear them.
