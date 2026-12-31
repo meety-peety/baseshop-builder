@@ -1319,7 +1319,7 @@ body.tab-meet #hdr,body.tab-meet .foot,body.tab-meet #p-meet > .card.mdf{display
  #p-gt table.evt tr[data-r] td.evx{width:26px;min-width:0}
  #p-gt table.evt tr[data-r],#p-gt table.evt thead tr{grid-template-columns:minmax(0,1.4fr) minmax(0,1.08fr) minmax(0,1.08fr) 26px}
 }
-/* v94: EMD Factory action items snapshot (LICENSE HEAD's picture) at the top of the Upcoming tab; static, edge-to-edge on phones */
+/* v95: phones use assets/emd-latest-phone.png (tall, readable), >=900px the original wide picture. v94: EMD Factory action items snapshot (LICENSE HEAD's picture) at the top of the Upcoming tab; static, edge-to-edge on phones */
 #p-up .emdsnap{border:0;border-top:1px solid rgba(255,255,255,.16);border-bottom:1px solid rgba(255,255,255,.16);border-radius:0;padding:10px 0 0;margin:6px 0;overflow:hidden;box-shadow:none}
 #p-up .emdsnap .emdt{font-family:var(--fc);font-size:20px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#f1f4f6;line-height:1.1;padding:0 12px}
 #p-up .emdsnap .emdmeta{margin-top:3px;font-size:12px;font-weight:700;color:#aab4bb;padding:0 12px}
@@ -1410,7 +1410,11 @@ body.tab-meet #hdr,body.tab-meet .foot,body.tab-meet #p-meet > .card.mdf{display
     <div class="card emdsnap" id="emdSnap" hidden>
       <div class="emdt">EMD Factory action items</div>
       <div class="emdmeta" id="emdSnapMeta"></div>
-      <img id="emdSnapImg" src="assets/emd-latest.png" alt="EMD Factory licensing action items" draggable="false" decoding="async">
+      <!-- v95: phones show the tall phone-format picture (assets/emd-latest-phone.png); screens 900px and wider show LICENSE HEAD's original wide picture -->
+      <picture>
+        <source id="emdSnapWide" media="(min-width: 900px)" srcset="assets/emd-latest.png">
+        <img id="emdSnapImg" src="assets/emd-latest-phone.png" alt="EMD Factory licensing action items" draggable="false" decoding="async">
+      </picture>
     </div>
     <div class="card mdf"><div class="mdft">Upcoming Licences</div><div class="mdfs" id="upMeta"></div></div>
     <!-- v26: Licence in registration first, then Government exams, then Highlights -->
@@ -1539,7 +1543,7 @@ body.tab-meet #hdr,body.tab-meet .foot,body.tab-meet #p-meet > .card.mdf{display
 <script>
 // ==== APP VERSION: on EVERY deploy bump APP_VERSION here AND "v" in version.json to the same new value. ====
 // The app compares them on open / when it comes back to the foreground and reloads itself once if they differ (fixes stale phone Home Screen copies).
-var APP_VERSION="2026.12.31-94";
+var APP_VERSION="2026.12.31-95";
 // ==== CLOUD SYNC: every device syncs all bs-v1:* keys with one public no-auth JSON bin (npoint.io). No tokens/keys anywhere. ====
 // Prefix bs-v1: (NOT nn-v1:) so this app's localStorage never overlaps the fitness app, including if both were ever served from one origin.
 var SYNC_CONFIG={url:"https://api.npoint.io/5b132b3a6768f39258a9"};
@@ -2344,8 +2348,12 @@ var SYNC_CONFIG={url:"https://api.npoint.io/5b132b3a6768f39258a9"};
     var card=$("emdSnap");if(!card||EMD_SNAP.busy)return;EMD_SNAP.busy=true;
     fetch("assets/emd-latest.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(m){
       EMD_SNAP.busy=false;if(!m||typeof m!=="object")return;
-      var v=String(m.sha256||m.updated||Date.now()).slice(0,16),src="assets/"+(String(m.image||"assets/emd-latest.png").split("/").pop())+"?v="+encodeURIComponent(v);
-      if(EMD_SNAP.sha!==v){EMD_SNAP.sha=v;$("emdSnapImg").src=src;}
+      var wideName=String(m.image||"assets/emd-latest.png").split("/").pop();
+      var wv=String(m.sha256||m.updated||Date.now()).slice(0,16),wideSrc="assets/"+wideName+"?v="+encodeURIComponent(wv);
+      // v95: phone picture, cache-busted by its own hash; falls back to the wide picture if none is published
+      var phoneSrc=m.phone_image?"assets/"+String(m.phone_image).split("/").pop()+"?v="+encodeURIComponent(String(m.phone_sha256||wv).slice(0,16)):wideSrc;
+      var v=wv+"|"+phoneSrc;
+      if(EMD_SNAP.sha!==v){EMD_SNAP.sha=v;$("emdSnapImg").src=phoneSrc;var ws=$("emdSnapWide");if(ws)ws.srcset=wideSrc;}
       $("emdSnapMeta").textContent=m.updated_label?"Updated "+m.updated_label:"";
       card.hidden=false;
     }).catch(function(){EMD_SNAP.busy=false;if(EMD_SNAP.sha===null){card.hidden=false;}});
