@@ -1383,7 +1383,7 @@ body.tab-meet #hdr,body.tab-meet .foot,body.tab-meet #p-meet > .card.mdf{display
 #p-emd .emclose b{color:#8fd0fa}
 #p-emd .emleg{border:1px solid #3a444c;border-radius:10px;padding:8px 10px;margin-top:7px;background:#1d2429}
 #p-emd .emlr{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
-#p-emd .emlr .nm{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#p-emd .emlr .nm{font-weight:700;font-size:14.5px;min-width:0;overflow-wrap:anywhere}
 #p-emd .empill{flex:0 0 auto;border-radius:6px;padding:1px 7px;font-size:11.5px;font-weight:800;border:1px solid;white-space:nowrap}
 #p-emd .empill.done{color:#7cf08c;border-color:#2e8b3e;background:rgba(22,236,6,.08)}
 #p-emd .empill.pending{color:#ffd666;border-color:#9a7b1e;background:rgba(245,196,81,.08)}
@@ -1407,6 +1407,24 @@ body.tab-meet #hdr,body.tab-meet .foot,body.tab-meet #p-meet > .card.mdf{display
 #p-emd .emplan b{display:block;font-size:17px;font-weight:800}
 #p-emd table.emg th:first-child,#p-emd table.emg td:first-child{width:27%}
 #p-emd table.emg th{white-space:normal}
+/* v98: editable EMD plan + checklist */
+#p-emd .empr{display:grid;grid-template-columns:minmax(0,1fr) 92px 78px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid #34404a}
+#p-emd .empr.emphd{padding:2px 0 5px;font-size:11px;color:#aab4bb;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+#p-emd .empr.emphd .empq{justify-content:flex-end;text-align:right;line-height:1.15}
+#p-emd .empn{min-width:0;font-weight:700;font-size:14px;display:flex;flex-direction:column;line-height:1.2}
+#p-emd .empn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#p-emd .empn small{font-size:11px;color:#aab4bb;font-weight:600}
+#p-emd .empi{width:100%;height:38px;border-radius:9px;border:1px solid #4a555e;background:#151b1f;color:#fff;text-align:right;font-size:16px;font-weight:700;padding:0 8px;box-sizing:border-box}
+#p-emd .empname{width:100%;min-width:0;height:32px;border-radius:8px;border:1px solid #3a444c;background:#151b1f;color:#fff;font-size:14px;font-weight:700;padding:0 6px;box-sizing:border-box}
+#p-emd label.empq{display:flex;align-items:center;justify-content:flex-end;gap:5px;font-size:12.5px;font-weight:700;color:#cfd6db;cursor:pointer}
+#p-emd label.empq input,#p-emd .emck input{width:20px;height:20px;accent-color:#35aef5;margin:0;flex:0 0 auto}
+#p-emd .empb{border:1px solid #3a444c;border-radius:10px;padding:8px 10px;margin-top:8px;background:#1d2429}
+#p-emd .emck{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-bottom:1px solid #34404a;font-size:13.5px;line-height:1.35;cursor:pointer}
+#p-emd .emck input{margin-top:1px}
+#p-emd .emul{margin:6px 0 0 18px;padding:0;font-size:13px;line-height:1.4;color:#d6dde1}
+#p-emd .emul li{margin:3px 0}
+#p-emd table.emg tfoot tr+tr td{border-top:0}
+@media (max-width:360px){#p-emd .empr{grid-template-columns:minmax(0,1fr) 82px 70px;gap:6px}}
 </style>
 </head>
 <body>
@@ -1605,7 +1623,7 @@ body.tab-meet #hdr,body.tab-meet .foot,body.tab-meet #p-meet > .card.mdf{display
 <script>
 // ==== APP VERSION: on EVERY deploy bump APP_VERSION here AND "v" in version.json to the same new value. ====
 // The app compares them on open / when it comes back to the foreground and reloads itself once if they differ (fixes stale phone Home Screen copies).
-var APP_VERSION="2027.01.01-97";
+var APP_VERSION="2027.01.01-98";
 // ==== CLOUD SYNC: every device syncs all bs-v1:* keys with one public no-auth JSON bin (npoint.io). No tokens/keys anywhere. ====
 // Prefix bs-v1: (NOT nn-v1:) so this app's localStorage never overlaps the fitness app, including if both were ever served from one origin.
 var SYNC_CONFIG={url:"https://api.npoint.io/5b132b3a6768f39258a9"};
@@ -3766,14 +3784,36 @@ var SYNC_CONFIG={url:"https://api.npoint.io/5b132b3a6768f39258a9"};
     window.addEventListener("resize",function(){evMenuClose();});
   })();
 
-  // ---------- v96/v97: EMD tracker (read-only, bs-v1:emd built by build_emd.py after each MyWFG refresh) ----------
-  // v97: 6-month window (Jan to Jun 2027) is the main view, rolling 12 is secondary. Half rule is a cap:
-  // countable super base = legs + min(own base, legs), legs = super base minus own base, per month; cumulative = sum of months.
+  // ---------- v96-v98: EMD tracker (bs-v1:emd built by build_emd.py after each MyWFG refresh) ----------
+  // v98: official MyWFG Advancement Guidelines (Canada Only) + Advancement Process and FAQs.
+  // Half rule: countable super base = min(own base, half of requirement) + sum over qualified SMD legs of min(leg points, half of requirement),
+  // over the whole window. Half of requirement = 250,000 (rolling 6) or 375,000 (rolling 12). Only closed-month points count.
+  // Plan inputs: bs-v1:emdplan (app only). Checklist ticks: bs-v1:emdchecks (app only). The refresh never writes either key.
+  var EMD_PLAN_DEF={v:1,base:50000,legs:[
+    {id:"sun",name:"Sunchandan",code:"27RJEC",pts:30000,q:true},
+    {id:"man",name:"Mandeep/Saurabh leg",code:"27TLGC",pts:10000,q:true},
+    {id:"gok",name:"Gokul",code:"296TXC",pts:0,q:false},
+    {id:"extra",name:"Extra leg",code:"",pts:0,q:false,optional:true}]};
+  var EMD_CHECKS=[
+    {id:"training",t:"EMD training course completed in the MyWFG Training Center within the 12 months before advancement."},
+    {id:"npr",t:"Acceptable Net Point Ratio."},
+    {id:"licensed",t:"Life licensed and in good standing."},
+    {id:"qlegs",t:"Legs are qualified SMDs. Exception SMDs do not count until fully qualified; alternative-guideline SMDs do. MAP and transfer legs cannot count for 12 months. BSSOE points and legs do not count."}];
+  function emdPlan(){
+    var p=getJ("emdplan",null),o=JSON.parse(JSON.stringify(EMD_PLAN_DEF));
+    if(p&&typeof p==="object"){
+      if(isFinite(+p.base)&&p.base!==null&&p.base!=="")o.base=+p.base;
+      (Array.isArray(p.legs)?p.legs:[]).forEach(function(l){if(!l)return;var t=o.legs.filter(function(x){return x.id===l.id;})[0];if(!t)return;
+        if(isFinite(+l.pts)&&l.pts!==null&&l.pts!=="")t.pts=+l.pts;if(typeof l.q==="boolean")t.q=l.q;if(t.optional&&typeof l.name==="string"&&l.name)t.name=l.name;});
+      o.updated=p.updated;
+    }
+    return o;
+  }
   function renderEmd(){
     var box=$("emdBody");if(!box)return;
     var d=getJ("emd",null);
     if(!d||typeof d!=="object"||!Array.isArray(d.months)){box.innerHTML='<div class="emcard"><div class="emt">EMD tracker</div><div class="ems">Waiting for the MyWFG refresh to fill this tab.</div></div>';return;}
-    var R=d.rules||{},need3=(R.legs_needed||3),halfMax=(R.half_max||0.5);
+    var R=d.rules||{},need3=(R.legs_needed||3);
     var W=d.windows||{},target=d.target_date||"2027-06-30";
     function ymAdd(ym,n){var t=(+ym.slice(0,4))*12+(+ym.slice(5,7))-1+n;return Math.floor(t/12)+"-"+("0"+(t%12+1)).slice(-2);}
     function span(a,b){var o=[];for(var m=a;m<=b;m=ymAdd(m,1))o.push(m);return o;}
@@ -3781,10 +3821,9 @@ var SYNC_CONFIG={url:"https://api.npoint.io/5b132b3a6768f39258a9"};
     var by={};d.months.forEach(function(m){if(m&&m.ym)by[m.ym]=m;});
     var latest=d.months.reduce(function(a,m){return m.ym>a?m.ym:a;},"0000-00");
     function isClosed(ym){var m=by[ym];if(m)return !!m.closed;return ym<latest;}
+    var closedLatest=d.months.filter(function(m){return m.closed;}).reduce(function(a,m){return m.ym>a?m.ym:a;},"");
     function val(ym,k){var m=by[ym];return m&&isFinite(+m[k])?+m[k]:0;}
     function has(ym){return !!by[ym];}
-    function legsOf(ym){return val(ym,"super")-val(ym,"base");}
-    function cntOf(ym){var b=val(ym,"base"),l=legsOf(ym);return l<=0?Math.max(0,val(ym,"super")):l+Math.min(b,l);}
     function fmt(n){n=Math.round(+n||0);return (n<0?"-":"")+Math.abs(n).toLocaleString("en-US");}
     function kfmt2(n){return Math.round(n/1000)+"K";}
     function dstr(k){return /^\d{4}-\d{2}-\d{2}$/.test(k)?MONL[+k.slice(5,7)-1].slice(0,3)+' '+(+k.slice(8,10))+', '+k.slice(0,4):k;}
@@ -3793,13 +3832,18 @@ var SYNC_CONFIG={url:"https://api.npoint.io/5b132b3a6768f39258a9"};
     function pct(a,b){return b>0?Math.max(0,a/b*100):0;}
     function pc1(x){return (Math.round(x*10)/10).toFixed(1)+"%";}
     var tL=MONL[+target.slice(5,7)-1]+" "+(+target.slice(8,10))+", "+target.slice(0,4);
+    // window totals over CLOSED months only; legs = super base minus own base (credited to qualified SMD legs)
     function win(w,rule){
-      var ms=span(w.start,w.end),banked={base:0,su:0,cnt:0,legs:0},rem=0;
-      ms.forEach(function(ym){banked.base+=val(ym,"base");banked.su+=val(ym,"super");banked.cnt+=cntOf(ym);banked.legs+=legsOf(ym);if(!isClosed(ym))rem++;});
-      var nb=(rule&&rule.base)||0,ns=(rule&&rule.super)||0;
-      var o={ms:ms,banked:banked,rem:rem,need:{base:nb,su:ns}};
-      o.still={base:Math.max(0,nb-banked.base),su:Math.max(0,ns-banked.su),cnt:Math.max(0,ns-banked.cnt)};
-      o.pace={base:rem?Math.ceil(o.still.base/rem):null,su:rem?Math.ceil(o.still.su/rem):null,cnt:rem?Math.ceil(o.still.cnt/rem):null};
+      var ms=span(w.start,w.end),b={base:0,su:0,legs:0},rem=0,open=[];
+      ms.forEach(function(ym){
+        if(isClosed(ym)){b.base+=val(ym,"base");b.su+=val(ym,"super");b.legs+=val(ym,"super")-val(ym,"base");}
+        else{rem++;if(has(ym))open.push(ym);}
+      });
+      var nb=(rule&&rule.base)||0,ns=(rule&&rule.super)||0,half=ns/2;
+      var baseC=Math.min(b.base,half),legsC=Math.min(Math.max(0,b.legs),half);
+      var o={ms:ms,banked:b,rem:rem,open:open,half:half,need:{base:nb,su:ns},baseC:baseC,legsC:legsC,cnt:baseC+legsC};
+      o.still={base:Math.max(0,nb-b.base),cnt:Math.max(0,ns-o.cnt)};
+      o.pace={base:rem?Math.ceil(o.still.base/rem):null,cnt:rem?Math.ceil(o.still.cnt/rem):null};
       o.met=o.still.base===0&&o.still.cnt===0;
       return o;
     }
@@ -3812,83 +3856,171 @@ var SYNC_CONFIG={url:"https://api.npoint.io/5b132b3a6768f39258a9"};
         '<div class="emkv" style="margin-top:5px"><div><small>Per month</small><b>'+(ok?'Done':pace===null?'n/a':fmt(pace))+'</b></div><div><small>Months left</small><b>'+rem+'</b></div><div>'+(extra||'')+'</div></div></div>';
     }
     function view(T,tag,w,label){
-      return '<div class="emcard"><div class="emh"><b>'+label+'</b><span class="emtag">'+tag+'</span></div><div class="ems" style="margin:-4px 0 2px">'+monL(w.start)+' to '+monL(w.end)+'</div>'+
+      return '<div class="emcard"><div class="emh"><b>'+label+'</b><span class="emtag">'+tag+'</span></div><div class="ems" style="margin:-4px 0 2px">'+monL(w.start)+' to '+monL(w.end)+' · target end '+esc(tL)+'</div>'+
         metric("Base shop",T.need.base,T.banked.base,T.still.base,T.pace.base,T.rem)+
-        metric("Super base, countable after half rule",T.need.su,T.banked.cnt,T.still.cnt,T.pace.cnt,T.rem,'<small>Raw super base</small><b>'+fmt(T.banked.su)+'</b>')+
-        '<div class="emnote">Raw super base banked: '+fmt(T.banked.su)+'. Countable after half rule: '+fmt(T.banked.cnt)+(T.banked.su>T.banked.cnt?' ('+fmt(T.banked.su-T.banked.cnt)+' of own base above the legs\' points does not count)':'')+'.</div></div>';
+        metric("Super base, countable after half rule",T.need.su,T.cnt,T.still.cnt,T.pace.cnt,T.rem,'<small>Raw super base</small><b>'+fmt(T.banked.su)+'</b>')+
+        '<div class="emnote">Countable = own base '+fmt(T.banked.base)+' capped at '+fmt(T.half)+' = '+fmt(T.baseC)+', plus qualified SMD legs '+fmt(T.banked.legs)+' capped at '+fmt(T.half)+' = '+fmt(T.legsC)+'. Raw super base '+fmt(T.banked.su)+'.</div></div>';
     }
-    function grid(T,w,label){
-      var tb=0,ts=0,tc=0,rows=T.ms.map(function(ym){
-        var closed=isClosed(ym),got=has(ym);
-        if(closed||got){var b=val(ym,"base"),s=val(ym,"super"),c=cntOf(ym);tb+=b;ts+=s;tc+=c;
-          return '<tr'+(closed?'':' class="cur"')+'><td>'+monS(ym)+(got&&!closed?'<small>so far</small>':'')+'</td><td>'+fmt(b)+'</td><td>'+fmt(s)+'</td><td>'+fmt(c)+'</td></tr>';}
-        return '<tr class="pace"><td>'+monS(ym)+'<small>pace needed</small></td><td>'+(T.pace.base===null?'n/a':fmt(T.pace.base))+'</td><td>'+(T.pace.cnt===null?'n/a':fmt(T.pace.cnt))+'</td><td>'+(T.pace.cnt===null?'n/a':fmt(T.pace.cnt))+'</td></tr>';
+    function grid(T,label){
+      var tb=0,ts=0,tl=0,rows=T.ms.map(function(ym){
+        if(isClosed(ym)){var b=val(ym,"base"),s=val(ym,"super"),l=s-b;tb+=b;ts+=s;tl+=l;
+          return '<tr><td>'+monS(ym)+'</td><td>'+fmt(b)+'</td><td>'+fmt(s)+'</td><td>'+fmt(l)+'</td></tr>';}
+        if(has(ym)){return '<tr class="cur"><td>'+monS(ym)+'<small>open, not counted</small></td><td>'+fmt(val(ym,"base"))+'</td><td>'+fmt(val(ym,"super"))+'</td><td>'+fmt(val(ym,"super")-val(ym,"base"))+'</td></tr>';}
+        return '<tr class="pace"><td>'+monS(ym)+'<small>pace needed</small></td><td>'+(T.pace.base===null?'n/a':fmt(T.pace.base))+'</td><td>'+(T.pace.cnt===null?'n/a':fmt(T.pace.cnt))+'</td><td></td></tr>';
       }).join("");
-      return '<div class="emcard"><div class="emh"><b>Month by month</b><small>'+label+'</small></div><table class="emg"><thead><tr><th>Month</th><th>Base</th><th>Super<br>base</th><th>Countable</th></tr></thead><tbody>'+rows+'</tbody>'+
-        '<tfoot><tr><td>Banked</td><td>'+fmt(tb)+'</td><td>'+fmt(ts)+'</td><td>'+fmt(tc)+'</td></tr></tfoot></table>'+
-        '<div class="emnote">Actual months show MyWFG net points. Countable = super base after the half rule cap. Future months show the pace needed each remaining month: base pace, and countable pace for super base.'+(T.ms.some(function(ym){return ym>latest;})?' January 2027 onward counts as 0 until it appears in MyWFG.':'')+'</div></div>';
+      return '<div class="emcard"><div class="emh"><b>Month by month</b><small>'+label+'</small></div><table class="emg"><thead><tr><th>Month</th><th>Base</th><th>Super<br>base</th><th>Legs</th></tr></thead><tbody>'+rows+'</tbody>'+
+        '<tfoot><tr><td>Closed</td><td>'+fmt(tb)+'</td><td>'+fmt(ts)+'</td><td>'+fmt(tl)+'</td></tr><tr><td>Countable</td><td>'+fmt(T.baseC)+'</td><td>'+fmt(T.cnt)+'</td><td>'+fmt(T.legsC)+'</td></tr></tfoot></table>'+
+        '<div class="emnote">Closed months show MyWFG net points. Legs = super base minus own base. The half rule cap applies to the whole window, so Countable is worked out on the window totals. Future months show the pace needed: base pace, and countable pace for super base. Only closed-month points count.</div></div>';
     }
-    var h='<div class="emcard emhead"><div class="emt">Veerji, EMD by '+esc(tL)+'</div><div class="ems">MyWFG net points through '+esc(dstr(d.as_of||""))+' · 3 direct SMD legs · half rule applies</div></div>';
-    // main view: 6 months
-    h+=view(B,"MAIN TARGET",w6,"6 months")+grid(B,w6,"6 months");
-    // scenario / plan
-    var P=d.plan||{base:50000,legs:[{name:"Sunchandan",pts:30000},{name:"Mandeep/Saurabh leg",pts:10000}]};
-    var pl=(P.legs||[]).reduce(function(a,l){return a+(+l.pts||0);},0),pb=+P.base||0,pcnt=pl+Math.min(pb,pl);
-    var nMon=B.ms.length,pTot=pcnt*nMon,need6=B.need.su;
-    var legsNeed=Math.ceil(need6/(2*nMon)/1000)*1000, hit=2*legsNeed*nMon;
-    h+='<div class="emcard"><div class="emh"><b>Your plan</b><small>Per month, '+monS(w6.start)+' to '+monS(w6.end)+'</small></div>'+
-      '<div class="emplan"><div><small>Own base</small><b>'+kfmt2(pb)+'</b></div>'+(P.legs||[]).map(function(l){return '<div><small>'+esc(l.name)+'</small><b>'+kfmt2(+l.pts||0)+'</b></div>';}).join("")+'</div>'+
-      '<div class="emls" style="margin-top:7px">Legs combined <b>'+kfmt2(pl)+'</b> a month. Own base counts up to the legs\' points, so countable super base is <b>'+kfmt2(pl)+' + '+kfmt2(Math.min(pb,pl))+' = '+kfmt2(pcnt)+'</b> a month.</div>'+
-      '<div class="emclose">'+nMon+' months × '+kfmt2(pcnt)+' = <b>'+kfmt2(pTot)+' countable</b> vs '+kfmt2(need6)+' needed'+(pTot<need6?', '+kfmt2(need6-pTot)+' short':', on target')+'.</div>'+
-      '<div class="emls" style="margin-top:7px">To hit '+kfmt2(hit)+', the legs need about <b>'+kfmt2(legsNeed)+' a month combined</b>, with own base at '+kfmt2(legsNeed)+' or more.</div></div>';
+    var h='<div class="emcard emhead"><div class="emt">Veerji, EMD by '+esc(tL)+'</div><div class="ems">MyWFG net points through '+esc(dstr(d.as_of||""))+(closedLatest?' · latest closed month '+monL(closedLatest):'')+' · 3 direct qualified SMD legs</div>'+
+      '<div class="ems">All requirements must be met in the same rolling timeframe with the same end month. Only closed-month points count.</div></div>';
+    // main view: rolling 6
+    h+=view(B,"MAIN TARGET",w6,"Rolling 6 months")+grid(B,"Rolling 6");
+    // editable plan
+    h+='<div class="emcard" id="emdPlan"><div class="emh"><b>Your plan</b><small>Tentative, per month</small></div><div id="emdPlanIn"></div><div id="emdPlanOut"></div></div>';
     // secondary: rolling 12
     var closer;
-    if(A.met&&B.met)closer='Both options have reached their points targets.';
-    else if(B.met)closer='<b>The 6-month option</b> has reached its points targets.';
+    if(A.met&&B.met)closer='Both tracks have reached their points targets.';
+    else if(B.met)closer='<b>Rolling 6</b> has reached its points targets.';
     else if(A.met)closer='<b>Rolling 12</b> has reached its points targets.';
-    else if(A.pace.cnt!==null&&B.pace.cnt!==null&&B.pace.cnt<A.pace.cnt)closer='<b>The 6-month option is closer on pace:</b> it needs '+fmt(B.pace.cnt)+' countable super base points a month, versus '+fmt(A.pace.cnt)+' for rolling 12.';
-    else if(A.pace.cnt!==null&&B.pace.cnt!==null&&A.pace.cnt<B.pace.cnt)closer='<b>Rolling 12 is closer on pace:</b> it needs '+fmt(A.pace.cnt)+' countable super base points a month, versus '+fmt(B.pace.cnt)+' for the 6-month option.';
-    else closer='Both options need the same countable super base pace per month.';
-    h+=view(A,"SECONDARY",w12,"Rolling 12 months")+grid(A,w12,"Rolling 12")+'<div class="emcard"><div class="emclose" style="margin-top:0">'+closer+'</div></div>';
+    else if(A.pace.cnt!==null&&B.pace.cnt!==null&&B.pace.cnt<A.pace.cnt)closer='<b>Rolling 6 is closer on pace:</b> it needs '+fmt(B.pace.cnt)+' countable super base points a month, versus '+fmt(A.pace.cnt)+' for rolling 12.';
+    else if(A.pace.cnt!==null&&B.pace.cnt!==null&&A.pace.cnt<B.pace.cnt)closer='<b>Rolling 12 is closer on pace:</b> it needs '+fmt(A.pace.cnt)+' countable super base points a month, versus '+fmt(B.pace.cnt)+' for rolling 6.';
+    else closer='Both tracks need the same countable super base pace per month.';
+    h+=view(A,"SECONDARY",w12,"Rolling 12 months")+grid(A,"Rolling 12")+'<div class="emcard"><div class="emclose" style="margin-top:0">'+closer+'</div></div>';
+    // current rolling windows ending with the latest closed month
+    if(closedLatest){
+      function nowWin(n,rule){var w={start:ymAdd(closedLatest,-(n-1)),end:closedLatest};var T=win(w,rule);return {w:w,T:T};}
+      var N6=nowWin(6,R.r6||{base:125000,super:500000}),N12=nowWin(12,R.r12||{base:250000,super:750000});
+      function nowRow(X,lab,rule){return '<div class="emleg"><div class="emlr"><span class="nm">'+lab+'</span><span class="empill backup">'+monS(X.w.start)+' to '+monS(X.w.end)+'</span></div>'+
+        '<div class="emls">Base <b>'+fmt(X.T.banked.base)+'</b> of '+fmt(X.T.need.base)+' · Raw super base <b>'+fmt(X.T.banked.su)+'</b></div>'+
+        '<div class="emls">Countable after half rule <b>'+fmt(X.T.cnt)+'</b> of '+fmt(X.T.need.su)+' (cap '+fmt(X.T.half)+' per source)</div></div>';}
+      h+='<div class="emcard"><div class="emh"><b>Rolling windows now</b><small>Ending '+monL(closedLatest)+'</small></div>'+nowRow(N6,"Rolling 6")+nowRow(N12,"Rolling 12")+
+        '<div class="emnote">Where you stand on the windows that end with the latest closed month. The target windows above end June 2027.</div></div>';
+    }
     // legs
     var legs=Array.isArray(d.legs)?d.legs:[],done=legs.filter(function(l){return l.status==="done"&&l.role!=="backup_leg";}).length;
     var per=d.leg_points_periods||{};
     function perLab(s,fb){var m=String(s||"").match(/from ([A-Za-z]+) (\d{4}) to ([A-Za-z]+) (\d{4})/);if(!m)return fb;return m[1]===m[3]&&m[2]===m[4]?m[1].slice(0,3)+" "+m[2]:m[1].slice(0,3)+" "+m[2]+" to "+m[3].slice(0,3)+" "+m[4];}
     var lmL=perLab(per.last_month,"last month"),r12L=perLab(per.r12,"12 months");
-    var sunWin=A.ms.reduce(function(a,ym){var m=by[ym];return a+(m&&isFinite(+m.sunchandan_base)?+m.sunchandan_base:0);},0);
-    h+='<div class="emcard"><div class="emh"><b>Direct SMD legs</b><small>'+done+' of '+need3+' done</small></div>'+
+    var sunWin=A.ms.reduce(function(a,ym){var m=by[ym];return a+(isClosed(ym)&&m&&isFinite(+m.sunchandan_base)?+m.sunchandan_base:0);},0);
+    h+='<div class="emcard"><div class="emh"><b>Direct SMD legs</b><small>'+done+' of '+need3+' qualified</small></div>'+
       legs.map(function(l){
         var pts='';
-        if(l.code==="27RJEC")pts='SMD base points, '+monS(w12.start)+' to '+monS(latest)+': <b>'+fmt(sunWin)+'</b>';
+        if(l.code==="27RJEC")pts='SMD base points, '+monS(w12.start)+' to '+monS(closedLatest||latest)+': <b>'+fmt(sunWin)+'</b>';
         else if(l.points){var pp=[];if(isFinite(+l.points.r12))pp.push(r12L+': <b>'+fmt(l.points.r12)+'</b>');if(isFinite(+l.points.last_month))pp.push(lmL+': <b>'+fmt(l.points.last_month)+'</b>');pts=pp.length?'Personal net points, '+pp.join(' · '):'';}
         var st=l.status||"backup",pill={done:"SMD, done",pending:"Pending",target:"Target",backup:"Backup",check:"Check"}[st]||st;
         return '<div class="emleg"><div class="emlr"><span class="nm">'+esc(l.name)+'</span><span class="empill '+esc(st)+'">'+esc(pill)+'</span></div>'+
           '<div class="emls">'+esc(l.label||"")+' · '+esc(l.code||"")+' · '+esc(l.status_text||"")+'</div>'+
           (l.note&&l.note!==l.status_text&&l.note.indexOf(l.status_text)<0&&!/^(Target|Backup) third leg/.test(l.note)?'<div class="emls">'+esc(String(l.note).replace(/\s*Promotion to SMD pending\.?$/,''))+'</div>':'')+
           (pts?'<div class="emls">'+pts+'</div>':'')+'</div>';
-      }).join("")+'<div class="emnote">MD legs show personal net points, because MyWFG does not report their MD base points. Sunchandan shows his own SMD base points.</div></div>';
+      }).join("")+'<div class="emnote">Only qualified SMD legs count as legs. Until an MD leg becomes a qualified SMD, its points are part of your own base. MD legs show personal net points, because MyWFG does not report their MD base points.</div></div>';
     // half rule
-    function share(T){var ms=T.ms.filter(function(ym){return has(ym);});var b=0,s=0,sb=0,c=0,anysun=false;ms.forEach(function(ym){b+=val(ym,"base");s+=val(ym,"super");c+=cntOf(ym);var m=by[ym];if(m&&isFinite(+m.sunchandan_base)){sb+=+m.sunchandan_base;anysun=true;}});return {ms:ms,b:b,s:s,c:c,sb:sb,anysun:anysun,own:s>0?b/s:0,out:s>0?Math.max(0,s-b)/s:0,sun:s>0?sb/s:0};}
-    function hrow(label,sh,amt,total,note){
-      var bad=sh>halfMax;
-      return '<div class="emhr"><div class="emlr"><span class="nm">'+label+'</span><span class="empill '+(bad?'pending':'done')+'">'+(bad?'Over 50%':'Within 50%')+'</span></div>'+
-        '<div class="emtrack'+(bad?' bad':'')+'"><i style="width:'+Math.min(100,sh*100).toFixed(1)+'%"></i><u></u></div>'+
-        '<div class="emls"><b>'+pc1(sh*100)+'</b> · '+fmt(amt)+' of '+fmt(total)+' super base points'+(note?' · '+note:'')+'</div></div>';
-    }
     function halfCard(T,label){
-      var H=share(T);
-      if(!H.ms.length)return '<div class="emcard"><div class="emh"><b>Half rule</b><small>'+label+'</small></div><div class="ems">No months reported yet in '+monL(T.ms[0])+' to '+monL(T.ms[T.ms.length-1])+'. Own base will count only up to the SMD legs\' combined points.</div></div>';
-      var largest=H.out, lname="Legs outside your base shop";
-      if(H.anysun&&H.sun>largest){largest=H.sun;lname="Sunchandan Singh";}
-      return '<div class="emcard"><div class="emh"><b>Half rule</b><small>'+label+'</small></div><div class="ems" style="margin:-4px 0 8px">'+monL(H.ms[0])+' to '+monL(H.ms[H.ms.length-1])+'</div><div class="emhalf">'+
-        hrow("Your own base shop",H.own,H.b,H.s,H.own>halfMax?'above the legs\' points, so part does not count':'')+
-        hrow("Largest leg: "+lname,largest,largest===H.out?H.s-H.b:H.sb,H.s,'')+
-        '</div><div class="emkv" style="margin-top:8px"><div><small>Raw super base</small><b>'+fmt(H.s)+'</b></div><div><small>Legs combined</small><b>'+fmt(H.s-H.b)+'</b></div><div><small>Countable</small><b>'+fmt(H.c)+'</b></div></div>'+
-        '<div class="emnote">Cap: own base counts at most equal to the SMD legs\' combined points. Countable super base = legs + min(own base, legs), worked out per month and added up. The white line marks 50%.</div></div>';
+      var ms=T.ms.filter(function(ym){return isClosed(ym);});
+      if(!ms.length)return '<div class="emcard"><div class="emh"><b>Half rule</b><small>'+label+'</small></div><div class="ems">No closed months yet in '+monL(T.ms[0])+' to '+monL(T.ms[T.ms.length-1])+'. Own base and each qualified SMD leg can each count up to '+fmt(T.half)+', half of the '+fmt(T.need.su)+' requirement.</div></div>';
+      var b=T.banked.base,s=T.banked.su,lg=Math.max(0,T.banked.legs);
+      function hrow(nm,amt,capped){
+        var sh=T.need.su?amt/T.need.su:0,bad=amt>T.half;
+        return '<div class="emhr"><div class="emlr"><span class="nm">'+nm+'</span><span class="empill '+(bad?'pending':'done')+'">'+(bad?'Over half':'Within half')+'</span></div>'+
+          '<div class="emtrack'+(bad?' bad':'')+'"><i style="width:'+Math.min(100,sh*100).toFixed(1)+'%"></i><u></u></div>'+
+          '<div class="emls"><b>'+fmt(amt)+'</b> · '+pc1(sh*100)+' of the '+fmt(T.need.su)+' requirement · counts <b>'+fmt(capped)+'</b></div></div>';
+      }
+      return '<div class="emcard"><div class="emh"><b>Half rule</b><small>'+label+'</small></div><div class="ems" style="margin:-4px 0 8px">'+monL(ms[0])+' to '+monL(ms[ms.length-1])+', closed months · cap '+fmt(T.half)+' per source</div><div class="emhalf">'+
+        hrow("Your own SMD base",b,T.baseC)+hrow("Qualified SMD legs combined",lg,T.legsC)+
+        '</div><div class="emkv" style="margin-top:8px"><div><small>Raw super base</small><b>'+fmt(s)+'</b></div><div><small>Half of requirement</small><b>'+fmt(T.half)+'</b></div><div><small>Countable</small><b>'+fmt(T.cnt)+'</b></div></div>'+
+        '<div class="emnote">Own SMD base points can qualify for only half of the requirement, and each qualified SMD leg\'s super base points likewise for only half. Countable = min(own base, '+fmt(T.half)+') + each qualified leg capped at '+fmt(T.half)+', over the whole window. The white line marks half of the requirement.</div></div>';
     }
-    h+=halfCard(B,"6 months")+halfCard(A,"Rolling 12");
-    h+='<div class="emfoot">'+esc(d.source||"MyWFG")+' · updated '+esc(String(d.updated||"").slice(0,10))+'</div>';
+    h+=halfCard(B,"Rolling 6")+halfCard(A,"Rolling 12");
+    // other requirements checklist
+    var CK=getJ("emdchecks",null);CK=CK&&typeof CK==="object"&&CK.o&&typeof CK.o==="object"?CK:{v:1,o:{}};
+    h+='<div class="emcard"><div class="emh"><b>Other requirements</b><small id="emdCkN"></small></div>'+
+      EMD_CHECKS.map(function(c){var on=!!(CK.o[c.id]&&CK.o[c.id].done);return '<label class="emck"><input type="checkbox" data-ck="'+c.id+'"'+(on?' checked':'')+'><span>'+esc(c.t)+'</span></label>';}).join("")+
+      '<div class="emnote">Tick each one as it is met. Ticks are saved and sync to your other devices.</div></div>';
+    // after EMD
+    h+='<div class="emcard"><div class="emh"><b>After EMD</b></div><ul class="emul">'+
+      '<li>Executive advancements are reviewed automatically every month and completed by the 26th. No submission is needed. If it is not done after the 26th, contact Agent Services or your Elite Partner.</li>'+
+      '<li>Keep a 75% Tracked Block of Business for 6 months after advancement, or face demotion and a 1-year wait.</li>'+
+      '<li>Requalify every January on January to December data, at half the rolling 6 or rolling 12 points requirement.</li></ul></div>';
+    // verify
+    h+='<div class="emcard"><div class="emh"><b>How to verify in MyWFG</b></div><div class="emls">Custom Reports, Top 50, Entire Hierarchy, same run period:</div><ul class="emul">'+
+      '<li>Personal and Net Points: base shop</li><li>SMD Base and Net Points: own SMD base</li><li>Super Base and Net Points: each qualified SMD leg</li></ul></div>';
+    h+='<div class="emfoot">'+esc(d.source||"MyWFG")+' · updated '+esc(String(d.updated||"").slice(0,10))+' · Rules: MyWFG Advancement Guidelines (Canada Only) and Advancement Process and FAQs</div>';
     box.innerHTML=h;
+    emdPlanDraw(B,A,w6,w12);
+    emdCkCount();
+    if(!box.dataset.wired){box.dataset.wired="1";
+      box.addEventListener("input",function(e){var t=e.target;if(!t||!t.dataset)return;
+        if(t.dataset.pf||t.dataset.pl){emdPlanEdit(t);}});
+      box.addEventListener("change",function(e){var t=e.target;if(!t||!t.dataset)return;
+        if(t.dataset.pq){emdPlanEdit(t);}
+        if(t.dataset.ck){var C=getJ("emdchecks",null);C=C&&typeof C==="object"&&C.o&&typeof C.o==="object"?C:{v:1,o:{}};C.o[t.dataset.ck]={done:!!t.checked,t:Date.now()};C.updated=new Date().toISOString();setJ("emdchecks",C);emdCkCount();}});
+    }
+    box._emdCtx={B:B,A:A,w6:w6,w12:w12};
+  }
+  function emdCkCount(){var C=getJ("emdchecks",null),o=C&&C.o||{},n=EMD_CHECKS.filter(function(c){return o[c.id]&&o[c.id].done;}).length;var el=$("emdCkN");if(el)el.textContent=n+" of "+EMD_CHECKS.length+" ticked";}
+  function emdNum(v){var s=String(v==null?"":v).replace(/[^0-9.]/g,"");if(!s)return 0;var n=+s;return isFinite(n)?Math.max(0,Math.round(n)):0;}
+  function emdPlanEdit(t){
+    var P=emdPlan();
+    if(t.dataset.pf)P.base=emdNum(t.value);
+    else{var l=P.legs.filter(function(x){return x.id===(t.dataset.pl||t.dataset.pq);})[0];if(l){if(t.dataset.pl)l.pts=emdNum(t.value);else l.q=!!t.checked;}}
+    P.v=1;P.updated=new Date().toISOString();
+    setJ("emdplan",{v:1,base:P.base,legs:P.legs.map(function(l){var o={id:l.id,name:l.name,code:l.code,pts:l.pts,q:!!l.q};if(l.optional)o.optional=true;return o;}),updated:P.updated});
+    var box=$("emdBody"),c=box&&box._emdCtx;if(c)emdPlanOut(c.B,c.A);
+  }
+  function emdPlanDraw(B,A){
+    var P=emdPlan(),inp=$("emdPlanIn");if(!inp)return;
+    function row(label,val,attrs,toggle){
+      return '<div class="empr"><span class="empn">'+label+'</span><input class="empi" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="'+val+'" '+attrs+' aria-label="'+label.replace(/<[^>]*>/g,"")+' points per month">'+
+        (toggle||'<span class="empq empnone"></span>')+'</div>';
+    }
+    inp.innerHTML='<div class="empr emphd"><span class="empn">Points per month</span><span></span><span class="empq">Qualified SMD leg</span></div>'+
+      row("Own base",P.base,'data-pf="1"',null)+
+      P.legs.map(function(l){
+        var nm=l.optional?'<input class="empname" type="text" maxlength="24" value="'+esc(l.name)+'" data-pn="'+l.id+'" aria-label="Extra leg name">':'<span>'+esc(l.name)+'</span>'+(l.code?'<small>'+esc(l.code)+'</small>':'');
+        return row(nm,l.pts,'data-pl="'+l.id+'"','<label class="empq"><input type="checkbox" data-pq="'+l.id+'"'+(l.q?' checked':'')+'><span>'+(l.q?'Yes':'No')+'</span></label>');
+      }).join("")+
+      '<div class="emnote">A leg switched to No is not a qualified SMD leg yet, so its points count as part of your own base.</div>';
+    // extra leg name edits
+    inp.querySelectorAll("[data-pn]").forEach(function(n){n.addEventListener("change",function(){var Q=emdPlan();var l=Q.legs.filter(function(x){return x.id===n.dataset.pn;})[0];if(l){l.name=n.value.trim()||"Extra leg";setJ("emdplan",{v:1,base:Q.base,legs:Q.legs.map(function(x){var o={id:x.id,name:x.name,code:x.code,pts:x.pts,q:!!x.q};if(x.optional)o.optional=true;return o;}),updated:new Date().toISOString()});}});});
+    emdPlanOut(B,A);
+  }
+  function emdPlanOut(B,A){
+    var out=$("emdPlanOut");if(!out)return;
+    var P=emdPlan();
+    function fmt(n){n=Math.round(+n||0);return n.toLocaleString("en-US");}
+    function k(n){var a=Math.abs(n);return (n<0?"-":"")+(a>=1000?(Math.round(a/100)/10).toString().replace(/\.0$/,"")+"K":String(Math.round(a)));}
+    var qLegs=P.legs.filter(function(l){return l.q;}),nq=P.legs.filter(function(l){return !l.q;});
+    var baseM=P.base+nq.reduce(function(a,l){return a+(+l.pts||0);},0);
+    function calc(T,nMon,carry){
+      var base=baseM*nMon+(carry?carry.base:0),half=T.half;
+      var ci=-1;qLegs.forEach(function(l,i){if(l.id==="sun"&&ci<0)ci=i;});if(ci<0&&qLegs.length)ci=0;
+      var legs=qLegs.map(function(l,i){return {name:l.name,pts:(+l.pts||0)*nMon+(carry&&i===ci?Math.max(0,carry.legs):0)};});
+      if(carry&&!qLegs.length&&carry.legs>0)legs=[{name:"Banked qualified SMD legs",pts:Math.max(0,carry.legs)}];
+      var baseC=Math.min(base,half),legsC=legs.reduce(function(a,l){return a+Math.min(l.pts,half);},0);
+      var cnt=baseC+legsC,need=T.need.su;
+      return {base:base,baseC:baseC,legs:legs,legsC:legsC,cnt:cnt,need:need,half:half,short:Math.max(0,need-cnt),nMon:nMon};
+    }
+    var n6=B.ms.length, C6=calc(B,n6,null);
+    // rolling 12: closed months in the window + plan months (the open / future months)
+    var carry={base:A.banked.base,legs:A.banked.legs};
+    var planMon=A.rem;
+    var C12=calc(A,planMon,carry);
+    function block(C,label,extra){
+      var legsTxt=C.legs.map(function(l){return esc(l.name)+' '+fmt(l.pts)+(l.pts>C.half?' (counts '+fmt(C.half)+')':'');}).join(' + ');
+      return '<div class="empb"><div class="emlr"><span class="nm">'+label+'</span><span class="empill '+(C.short>0?'pending':'done')+'">'+(C.short>0?fmt(C.short)+' short':'On target')+'</span></div>'+
+        '<div class="emls">Own base '+fmt(C.base)+', counts <b>'+fmt(C.baseC)+'</b> (cap '+fmt(C.half)+')</div>'+
+        '<div class="emls">Legs: '+(legsTxt||'none')+', count <b>'+fmt(C.legsC)+'</b></div>'+
+        '<div class="emclose"><b>'+fmt(C.cnt)+' countable</b> vs '+fmt(C.need)+' needed'+(C.short>0?', '+fmt(C.short)+' short':', on target')+'.</div>'+(extra||'')+'</div>';
+    }
+    var legsNeedM=Math.ceil(B.half/n6), baseNeedM=Math.ceil(B.need.base/n6);
+    var note6='<div class="emls" style="margin-top:6px">To reach '+fmt(B.need.su)+', the qualified legs need <b>'+fmt(B.half)+'</b> over '+n6+' months, about <b>'+(legsNeedM===41667?'41,700':fmt(legsNeedM))+' a month combined</b>, with own base at about '+(legsNeedM===41667?'41,700':fmt(legsNeedM))+' a month or more (base shop requirement '+fmt(B.need.base)+', about '+fmt(baseNeedM)+' a month).</div>';
+    var l12need=Math.max(0,A.half-Math.max(0,carry.legs)), l12m=planMon?Math.ceil(l12need/planMon):null;
+    var note12='<div class="emls" style="margin-top:6px">Rolling 12 adds the closed months already banked (own base '+fmt(carry.base)+', legs '+fmt(carry.legs)+') to '+planMon+' plan months.'+(l12m!==null?' The Sunchandan leg needs '+fmt(l12need)+' more to reach its '+fmt(A.half)+' cap, about '+fmt(l12m)+' a month combined.':'')+'</div>';
+    out.innerHTML='<div class="emls" style="margin-top:8px">Plan per month: own base <b>'+fmt(P.base)+'</b>'+(nq.some(function(l){return +l.pts>0;})?', plus legs not yet qualified SMD ('+nq.filter(function(l){return +l.pts>0;}).map(function(l){return esc(l.name)+' '+fmt(l.pts);}).join(', ')+') counted in own base':'')+'. Qualified SMD legs: '+(qLegs.length?qLegs.map(function(l){return esc(l.name)+' <b>'+fmt(l.pts)+'</b>';}).join(', '):'none')+'.</div>'+
+      block(C6,"Rolling 6, "+n6+" plan months",note6)+block(C12,"Rolling 12, banked + "+planMon+" plan months",note12)+
+      '<div class="emnote" id="emdPlanSaved">Your plan is saved automatically and syncs to your other devices.'+(P.updated?' Last edit '+esc(String(P.updated).slice(0,10))+'.':'')+'</div>';
+    // toggle labels
+    var inp=$("emdPlanIn");if(inp)inp.querySelectorAll("[data-pq]").forEach(function(c){var s=c.parentNode.querySelector("span");if(s)s.textContent=c.checked?"Yes":"No";});
   }
 
   var tab="meet",TABS={emd:renderEmd,meet:renderMeet,cert:renderCert,up:renderUp,rec:renderRec,lic:renderLic,md:renderMd,trends:renderPR,tview:renderTV,lb:renderLb,gt:renderGt,adm:renderAdm,att:renderAtt};
