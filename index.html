@@ -1283,8 +1283,7 @@ body.tab-meet #hdr,body.tab-meet .foot,body.tab-meet #p-meet > .card.mdf{display
 @media(max-width:760px){
  #tabs.tabs{display:flex;flex-wrap:wrap;overflow:visible;background:rgba(22,28,32,.96)}
  #tabs.tabs button{min-width:0;box-sizing:border-box;margin-left:0;padding:4px 1px;min-height:40px;gap:1px;font-size:11px;line-height:1.15;letter-spacing:0;white-space:nowrap;flex:1 1 16.6666%}
- #tabs.tabs button:nth-child(-n+5){flex:0 0 20%}
- #tabs.tabs button:nth-child(n+6){flex:0 0 16.6666%}
+ #tabs.tabs button{flex:0 0 16.6666%}
  #tabs.tabs button .ic{width:19px;height:19px;flex:0 0 auto}
  .wrap,body.tab-meet .wrap{padding-bottom:calc(env(safe-area-inset-bottom) + 98px)}
 }
@@ -1349,6 +1348,58 @@ body.tab-meet #hdr,body.tab-meet .foot,body.tab-meet #p-meet > .card.mdf{display
  #p-up .upt.hasnext .nm2{font-size:12px}
  #p-up .upt.hasnext .chip.a{white-space:nowrap;max-width:none}
 }
+
+/* ===== v96: EMD tracker tab (bs-v1:emd, built by build_emd.py from MyWFG R11 / PR_27RJEC / R01 / personal points). Read-only. ===== */
+#p-emd{font-variant-numeric:tabular-nums}
+#p-emd .emcard{background:var(--card);border:1px solid #4a555e;border-radius:14px;padding:12px;margin:0 0 10px}
+#p-emd .emhead{border-color:#2f7fb3;background:linear-gradient(180deg,rgba(0,147,231,.12),rgba(255,255,255,0) 60%),var(--card)}
+#p-emd .emt{font-family:var(--fc);font-size:24px;font-weight:800;letter-spacing:.3px;line-height:1.1}
+#p-emd .ems{font-size:12.5px;color:#b7c1c8;margin-top:3px}
+#p-emd .emh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+#p-emd .emh b{font-family:var(--fc);font-size:19px;font-weight:800;letter-spacing:.3px}
+#p-emd .emh small{font-size:12px;color:#aab4bb;font-weight:600}
+#p-emd .emtag{display:inline-block;border:1px solid #2f7fb3;color:#8fd0fa;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:800;letter-spacing:.4px;white-space:nowrap}
+#p-emd .emm{border:1px solid #3a444c;border-radius:10px;padding:9px 10px;margin-top:8px;background:#1d2429}
+#p-emd .emmt{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:700;font-size:14.5px}
+#p-emd .emmt span.p{font-weight:800;color:#8fd0fa;white-space:nowrap}
+#p-emd .emmt.ok span.p{color:#5fe27a}
+#p-emd .embar{height:9px;border-radius:6px;background:#12181b;border:1px solid #3a444c;margin:6px 0 7px;overflow:hidden}
+#p-emd .embar i{display:block;height:100%;background:linear-gradient(90deg,#1f8fd6,#5cb8f5)}
+#p-emd .emm.ok .embar i{background:linear-gradient(90deg,#18c93a,#5af06a)}
+#p-emd .emkv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#p-emd .emkv div{min-width:0}
+#p-emd .emkv small{display:block;font-size:11px;color:#aab4bb;line-height:1.2}
+#p-emd .emkv b{display:block;font-size:15px;font-weight:800;white-space:nowrap}
+#p-emd table.emg{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed}
+#p-emd table.emg th,#p-emd table.emg td{padding:6px 6px;border-bottom:1px solid #34404a;text-align:right;white-space:nowrap;overflow:hidden}
+#p-emd table.emg th:first-child,#p-emd table.emg td:first-child{text-align:left;width:34%}
+#p-emd table.emg th{font-size:11.5px;color:#aab4bb;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid #4a555e}
+#p-emd table.emg td small{display:block;font-size:10.5px;color:#8fd0fa;font-weight:600;line-height:1.1}
+#p-emd table.emg tr.pace td{color:#cfd6db}
+#p-emd table.emg tr.cur td{background:rgba(0,147,231,.08)}
+#p-emd table.emg tfoot td{font-weight:800;border-top:1px solid #4a555e;border-bottom:0}
+#p-emd .emnote{font-size:12px;color:#aab4bb;margin-top:7px;line-height:1.35}
+#p-emd .emclose{border:1px solid #2f7fb3;border-radius:10px;padding:8px 10px;margin-top:8px;font-size:13.5px;background:rgba(0,147,231,.08)}
+#p-emd .emclose b{color:#8fd0fa}
+#p-emd .emleg{border:1px solid #3a444c;border-radius:10px;padding:8px 10px;margin-top:7px;background:#1d2429}
+#p-emd .emlr{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+#p-emd .emlr .nm{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#p-emd .empill{flex:0 0 auto;border-radius:6px;padding:1px 7px;font-size:11.5px;font-weight:800;border:1px solid;white-space:nowrap}
+#p-emd .empill.done{color:#7cf08c;border-color:#2e8b3e;background:rgba(22,236,6,.08)}
+#p-emd .empill.pending{color:#ffd666;border-color:#9a7b1e;background:rgba(245,196,81,.08)}
+#p-emd .empill.target{color:#8fd0fa;border-color:#2f7fb3;background:rgba(0,147,231,.08)}
+#p-emd .empill.backup{color:#cfd6db;border-color:#5a656e;background:rgba(255,255,255,.04)}
+#p-emd .empill.check{color:#ff8a8a;border-color:#9a2e2e}
+#p-emd .emls{font-size:12.5px;color:#c3ccd2;margin-top:2px;line-height:1.35}
+#p-emd .emls b{color:#f2f4f5}
+#p-emd .emhalf{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+#p-emd .emhr{border:1px solid #3a444c;border-radius:10px;padding:8px 10px;background:#1d2429}
+#p-emd .emtrack{position:relative;height:9px;border-radius:6px;background:#12181b;border:1px solid #3a444c;margin:6px 0 4px}
+#p-emd .emtrack i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#18c93a,#5af06a)}
+#p-emd .emtrack.bad i{background:linear-gradient(90deg,#d68a1f,#f5b95c)}
+#p-emd .emtrack u{position:absolute;top:-3px;bottom:-3px;left:50%;width:2px;background:#fff;opacity:.85}
+#p-emd .emfoot{font-size:11.5px;color:#8c979f;text-align:center;margin:4px 4px 0}
+@media (max-width:380px){#p-emd .emkv b{font-size:14px}#p-emd table.emg{font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -1448,6 +1499,9 @@ body.tab-meet #hdr,body.tab-meet .foot,body.tab-meet #p-meet > .card.mdf{display
     <div class="note" id="mdUpd"></div>
   </section>
 
+  <!-- TAB (v96): EMD TRACKER (bs-v1:emd, built by build_emd.py from MyWFG after each refresh). Read-only. -->
+  <section class="page" id="p-emd"><div id="emdBody"></div></section>
+
   <!-- TAB 4b (v30): RECRUITS (bs-v1:recruits, built by build_recruits.py from DBI Hub + MyWFG recruit drill-down). Read-only; append-only list; Base and Super base sections, newest recruit date first. -->
   <!-- TAB (v37): ATTENDANCE. Roster = bs-v1:attendance_roster (build_attendance.py, daily, read-only here). Ticks = bs-v1:attendance (only written by this tab, via setJ + cloud sync; merged per tick). -->
   <section class="page" id="p-att">
@@ -1535,6 +1589,7 @@ body.tab-meet #hdr,body.tab-meet .foot,body.tab-meet #p-meet > .card.mdf{display
   <button data-t="lb" class="tgo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5"/></svg>Leaders</button>
   <button data-t="trends" class="tgo"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 4 5-7 4 5M3 21h18"/></svg>Pts &amp; Rec</button>
   <button data-t="meet" class="tbl"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></svg>Goal</button>
+  <button data-t="emd" class="tbl"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="M6.5 20v-6M12 20V8M17.5 20v-9"/><path d="M4 9l5-4 4 2 7-5"/></svg>EMD</button>
   <button data-t="rec" class="tbl"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.6-3.6 3.2-5.5 6.5-5.5 1.6 0 3 .4 4.1 1.3M18 13v7M14.5 16.5h7"/></svg>Recruits</button>
   <button data-t="lic" class="tbl"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M5.5 16c.5-1.5 1.6-2.3 3-2.3s2.5.8 3 2.3M14 10h4M14 13.5h4"/></svg>Licences</button>
   <button data-t="md" class="tbl"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.4 6.8 19.2l1-5.9L3.5 9.2l5.9-.8z"/></svg>MDs</button>
@@ -1543,7 +1598,7 @@ body.tab-meet #hdr,body.tab-meet .foot,body.tab-meet #p-meet > .card.mdf{display
 <script>
 // ==== APP VERSION: on EVERY deploy bump APP_VERSION here AND "v" in version.json to the same new value. ====
 // The app compares them on open / when it comes back to the foreground and reloads itself once if they differ (fixes stale phone Home Screen copies).
-var APP_VERSION="2026.12.31-95";
+var APP_VERSION="2027.01.01-96";
 // ==== CLOUD SYNC: every device syncs all bs-v1:* keys with one public no-auth JSON bin (npoint.io). No tokens/keys anywhere. ====
 // Prefix bs-v1: (NOT nn-v1:) so this app's localStorage never overlaps the fitness app, including if both were ever served from one origin.
 var SYNC_CONFIG={url:"https://api.npoint.io/5b132b3a6768f39258a9"};
@@ -3703,10 +3758,116 @@ var SYNC_CONFIG={url:"https://api.npoint.io/5b132b3a6768f39258a9"};
     window.addEventListener("scroll",function(){evMenuClose();},true);
     window.addEventListener("resize",function(){evMenuClose();});
   })();
-  var tab="meet",TABS={meet:renderMeet,cert:renderCert,up:renderUp,rec:renderRec,lic:renderLic,md:renderMd,trends:renderPR,tview:renderTV,lb:renderLb,gt:renderGt,adm:renderAdm,att:renderAtt};
+
+  // ---------- v96: EMD tracker (read-only, bs-v1:emd built by build_emd.py after each MyWFG refresh) ----------
+  function renderEmd(){
+    var box=$("emdBody");if(!box)return;
+    var d=getJ("emd",null);
+    if(!d||typeof d!=="object"||!Array.isArray(d.months)){box.innerHTML='<div class="emcard"><div class="emt">EMD tracker</div><div class="ems">Waiting for the MyWFG refresh to fill this tab.</div></div>';return;}
+    var R=d.rules||{},need3=(R.legs_needed||3),halfMax=(R.half_max||0.5);
+    var W=d.windows||{},target=d.target_date||"2027-06-30";
+    function ymAdd(ym,n){var t=(+ym.slice(0,4))*12+(+ym.slice(5,7))-1+n;return Math.floor(t/12)+"-"+("0"+(t%12+1)).slice(-2);}
+    function span(a,b){var o=[];for(var m=a;m<=b;m=ymAdd(m,1))o.push(m);return o;}
+    var w12=W.r12||{start:ymAdd(target.slice(0,7),-11),end:target.slice(0,7)},w6=W.r6||{start:ymAdd(target.slice(0,7),-5),end:target.slice(0,7)};
+    var by={};d.months.forEach(function(m){if(m&&m.ym)by[m.ym]=m;});
+    var latest=d.months.reduce(function(a,m){return m.ym>a?m.ym:a;},"0000-00");
+    function isClosed(ym){var m=by[ym];if(m)return !!m.closed;return ym<latest;}
+    function val(ym,k){var m=by[ym];return m&&isFinite(+m[k])?+m[k]:0;}
+    function has(ym){return !!by[ym];}
+    function fmt(n){n=Math.round(+n||0);return (n<0?"-":"")+Math.abs(n).toLocaleString("en-US");}
+    function dstr(k){return /^\d{4}-\d{2}-\d{2}$/.test(k)?MONL[+k.slice(5,7)-1].slice(0,3)+' '+(+k.slice(8,10))+', '+k.slice(0,4):k;}
+    function monS(ym){return MONL[+ym.slice(5,7)-1].slice(0,3)+" "+ym.slice(2,4);}
+    function monL(ym){return MONL[+ym.slice(5,7)-1]+" "+ym.slice(0,4);}
+    function pct(a,b){return b>0?Math.max(0,a/b*100):0;}
+    function pc1(x){return (Math.round(x*10)/10).toFixed(1)+"%";}
+    var tL=MONL[+target.slice(5,7)-1]+" "+(+target.slice(8,10))+", "+target.slice(0,4);
+    function win(w,rule){
+      var ms=span(w.start,w.end),banked={base:0,su:0},rem=0,started=false;
+      ms.forEach(function(ym){banked.base+=val(ym,"base");banked.su+=val(ym,"super");if(!isClosed(ym))rem++;if(has(ym))started=true;});
+      var nb=(rule&&rule.base)||0,ns=(rule&&rule.su)||(rule&&rule.super)||0;
+      var o={ms:ms,banked:banked,rem:rem,need:{base:nb,su:ns},started:started};
+      o.still={base:Math.max(0,nb-banked.base),su:Math.max(0,ns-banked.su)};
+      o.pace={base:rem?Math.ceil(o.still.base/rem):null,su:rem?Math.ceil(o.still.su/rem):null};
+      o.ratio=Math.min(nb?banked.base/nb:1,ns?banked.su/ns:1);
+      o.met=o.still.base===0&&o.still.su===0;
+      return o;
+    }
+    var A=win(w12,R.r12||{base:250000,super:750000}),B=win(w6,R.r6||{base:125000,super:500000});
+    function metric(title,need,banked,still,pace,rem){
+      var p=pct(banked,need),ok=still<=0;
+      return '<div class="emm'+(ok?' ok':'')+'"><div class="emmt'+(ok?' ok':'')+'"><span>'+title+'</span><span class="p">'+Math.round(p)+'%</span></div>'+
+        '<div class="embar"><i style="width:'+Math.min(100,p).toFixed(1)+'%"></i></div>'+
+        '<div class="emkv"><div><small>Needed</small><b>'+fmt(need)+'</b></div><div><small>Banked</small><b>'+fmt(banked)+'</b></div><div><small>Still needed</small><b>'+(ok?'Done':fmt(still))+'</b></div></div>'+
+        '<div class="emkv" style="margin-top:5px"><div><small>Per month</small><b>'+(ok?'Done':pace===null?'n/a':fmt(pace))+'</b></div><div><small>Months left</small><b>'+rem+'</b></div><div></div></div></div>';
+    }
+    var h='<div class="emcard emhead"><div class="emt">Veerji, EMD by '+esc(tL)+'</div><div class="ems">MyWFG net points through '+esc(dstr(d.as_of||""))+' · 3 direct SMD legs · half rule applies</div></div>';
+    // main view: rolling 12
+    h+='<div class="emcard"><div class="emh"><b>Rolling 12 months</b><span class="emtag">MAIN TARGET</span></div><div class="ems" style="margin:-4px 0 2px">'+monL(w12.start)+' to '+monL(w12.end)+'</div>'+
+      metric("Base shop",A.need.base,A.banked.base,A.still.base,A.pace.base,A.rem)+
+      metric("Super base",A.need.su,A.banked.su,A.still.su,A.pace.su,A.rem)+'</div>';
+    // month grid
+    var tb=0,ts=0,rows=A.ms.map(function(ym){
+      var closed=isClosed(ym),got=has(ym);
+      if(closed||got){var b=val(ym,"base"),s=val(ym,"super");tb+=b;ts+=s;
+        return '<tr'+(closed?'':' class="cur"')+'><td>'+monS(ym)+(got&&!closed?'<small>so far</small>':'')+'</td><td>'+fmt(b)+'</td><td>'+fmt(s)+'</td></tr>';}
+      return '<tr class="pace"><td>'+monS(ym)+'<small>pace needed</small></td><td>'+(A.pace.base===null?'n/a':fmt(A.pace.base))+'</td><td>'+(A.pace.su===null?'n/a':fmt(A.pace.su))+'</td></tr>';
+    }).join("");
+    h+='<div class="emcard"><div class="emh"><b>Month by month</b><small>Rolling 12</small></div><table class="emg"><thead><tr><th>Month</th><th>Base</th><th>Super base</th></tr></thead><tbody>'+rows+'</tbody>'+
+      '<tfoot><tr><td>Banked</td><td>'+fmt(tb)+'</td><td>'+fmt(ts)+'</td></tr></tfoot></table>'+
+      '<div class="emnote">Actual months show MyWFG net points. Months not yet reported show the pace needed each remaining month.'+(A.ms.some(function(ym){return ym>latest;})?' January 2027 onward counts as 0 until it appears in MyWFG.':'')+'</div></div>';
+    // secondary: 6-month option
+    var closer;
+    if(A.met&&B.met)closer='Both options have reached their points targets.';
+    else if(A.met)closer='<b>Rolling 12</b> has reached its points targets.';
+    else if(B.met)closer='<b>The 6-month option</b> has reached its points targets.';
+    else if(A.pace.su!==null&&B.pace.su!==null&&B.pace.su<A.pace.su)closer='<b>The 6-month option is closer on pace:</b> it needs '+fmt(B.pace.su)+' super base points a month, versus '+fmt(A.pace.su)+' for rolling 12.';
+    else if(A.pace.su!==null&&B.pace.su!==null&&A.pace.su<B.pace.su)closer='<b>Rolling 12 is closer on pace:</b> it needs '+fmt(A.pace.su)+' super base points a month, versus '+fmt(B.pace.su)+' for the 6-month option.';
+    else closer='Both options need the same super base pace per month.';
+    h+='<div class="emcard"><div class="emh"><b>6-month option</b><span class="emtag">ALTERNATIVE</span></div><div class="ems" style="margin:-4px 0 2px">'+monL(w6.start)+' to '+monL(w6.end)+'</div>'+
+      metric("Base shop",B.need.base,B.banked.base,B.still.base,B.pace.base,B.rem)+
+      metric("Super base",B.need.su,B.banked.su,B.still.su,B.pace.su,B.rem)+
+      '<div class="emclose">'+closer+'</div></div>';
+    // legs
+    var legs=Array.isArray(d.legs)?d.legs:[],done=legs.filter(function(l){return l.status==="done"&&l.role!=="backup_leg";}).length;
+    var per=d.leg_points_periods||{};
+    function perLab(s,fb){var m=String(s||"").match(/from ([A-Za-z]+) (\d{4}) to ([A-Za-z]+) (\d{4})/);if(!m)return fb;return m[1]===m[3]&&m[2]===m[4]?m[1].slice(0,3)+" "+m[2]:m[1].slice(0,3)+" "+m[2]+" to "+m[3].slice(0,3)+" "+m[4];}
+    var lmL=perLab(per.last_month,"last month"),r12L=perLab(per.r12,"12 months");
+    var sunWin=A.ms.reduce(function(a,ym){var m=by[ym];return a+(m&&isFinite(+m.sunchandan_base)?+m.sunchandan_base:0);},0);
+    h+='<div class="emcard"><div class="emh"><b>Direct SMD legs</b><small>'+done+' of '+need3+' done</small></div>'+
+      legs.map(function(l){
+        var pts='';
+        if(l.code==="27RJEC")pts='SMD base points, '+monS(w12.start)+' to '+monS(latest)+': <b>'+fmt(sunWin)+'</b>';
+        else if(l.points){var pp=[];if(isFinite(+l.points.r12))pp.push(r12L+': <b>'+fmt(l.points.r12)+'</b>');if(isFinite(+l.points.last_month))pp.push(lmL+': <b>'+fmt(l.points.last_month)+'</b>');pts=pp.length?'Personal net points, '+pp.join(' · '):'';}
+        var st=l.status||"backup",pill={done:"SMD, done",pending:"Pending",target:"Target",backup:"Backup",check:"Check"}[st]||st;
+        return '<div class="emleg"><div class="emlr"><span class="nm">'+esc(l.name)+'</span><span class="empill '+esc(st)+'">'+esc(pill)+'</span></div>'+
+          '<div class="emls">'+esc(l.label||"")+' · '+esc(l.code||"")+' · '+esc(l.status_text||"")+'</div>'+
+          (l.note&&l.note!==l.status_text&&l.note.indexOf(l.status_text)<0&&!/^(Target|Backup) third leg/.test(l.note)?'<div class="emls">'+esc(String(l.note).replace(/\s*Promotion to SMD pending\.?$/,''))+'</div>':'')+
+          (pts?'<div class="emls">'+pts+'</div>':'')+'</div>';
+      }).join("")+'<div class="emnote">MD legs show personal net points, because MyWFG does not report their MD base points. Sunchandan shows his own SMD base points.</div></div>';
+    // half rule
+    function share(w){var b=0,s=0,sb=0,anysun=false;w.ms.forEach(function(ym){b+=val(ym,"base");s+=val(ym,"super");var m=by[ym];if(m&&isFinite(+m.sunchandan_base)){sb+=+m.sunchandan_base;anysun=true;}});return {b:b,s:s,sb:sb,anysun:anysun,own:s>0?b/s:0,out:s>0?Math.max(0,s-b)/s:0,sun:s>0?sb/s:0};}
+    var H=share(A);
+    function hrow(label,sh,amt,total,note){
+      var bad=sh>halfMax;
+      return '<div class="emhr"><div class="emlr"><span class="nm">'+label+'</span><span class="empill '+(bad?'pending':'done')+'">'+(bad?'Over 50%':'Within 50%')+'</span></div>'+
+        '<div class="emtrack'+(bad?' bad':'')+'"><i style="width:'+Math.min(100,sh*100).toFixed(1)+'%"></i><u></u></div>'+
+        '<div class="emls"><b>'+pc1(sh*100)+'</b> · '+fmt(amt)+' of '+fmt(total)+' super base points'+(note?' · '+note:'')+'</div></div>';
+    }
+    var largest=H.out, lname="Legs outside your base shop";
+    if(H.anysun&&H.sun>largest){largest=H.sun;lname="Sunchandan Singh";}
+    h+='<div class="emcard"><div class="emh"><b>Half rule</b><small>Max 50% from one source</small></div><div class="ems" style="margin:-4px 0 8px">'+monL(w12.start)+' to '+monL(latest<w12.end?latest:w12.end)+', rolling 12 window so far</div><div class="emhalf">'+
+      hrow("Your own base shop",H.own,H.b,H.s,H.own>halfMax?'needs to fall to 50% or less':'')+
+      hrow("Largest leg: "+lname,largest,largest===H.out?H.s-H.b:H.sb,H.s,'')+
+      (H.anysun&&largest===H.out?'<div class="emls">Sunchandan\'s own report shows '+fmt(H.sb)+' SMD base points for these months ('+pc1(H.sun*100)+' of your super base). MyWFG credits the difference between your super base and base shop as '+fmt(H.s-H.b)+'.</div>':'')+
+      '</div><div class="emnote">No more than one-half of net points can come from any other leg or your own base shop. The white line marks 50%.</div></div>';
+    h+='<div class="emfoot">'+esc(d.source||"MyWFG")+' · updated '+esc(String(d.updated||"").slice(0,10))+'</div>';
+    box.innerHTML=h;
+  }
+
+  var tab="meet",TABS={emd:renderEmd,meet:renderMeet,cert:renderCert,up:renderUp,rec:renderRec,lic:renderLic,md:renderMd,trends:renderPR,tview:renderTV,lb:renderLb,gt:renderGt,adm:renderAdm,att:renderAtt};
   function show(t){t=t||"";if(t==="events")t="gt";   /* #events and the old #gt both open Events */var retired=t==="agenda"||t==="gold"||t==="cold";if(t==="goal"||t==="main"||retired)t="meet";   /* #goal / #main open the Goal tab; old Agenda / Prospects hashes land there too */
     if(t.indexOf("trends/")===0){tvSlug=t.slice(7);t="tview";}else if(t==="tview")t=tvSlug?"tview":"trends";if(!TABS[t])t="meet";if(retired){try{history.replaceState(null,"","#goal");}catch(x){}}tab=t;if(typeof evMenuClose==="function")evMenuClose();if(t!=="gt"&&typeof evSugRoot==="function"&&$("evSug"))evSugHide();[].forEach.call(document.querySelectorAll(".page"),function(p){p.classList.toggle("on",p.id==="p-"+t);});
-    var hb=t==="tview"?"trends":t;[].forEach.call(document.querySelectorAll("#tabs button"),function(b){b.classList.toggle("on",b.dataset.t===hb);});document.body.classList.toggle("tab-meet",t==="meet");$("hdr").hidden=t==="tview"||t==="md"||t==="lic"||t==="up"||t==="gt"||t==="lb"||t==="rec"||t==="trends"||t==="adm"||t==="att"||t==="meet";renderHeader();TABS[t]();renderUpd(t);navReveal();}
+    var hb=t==="tview"?"trends":t;[].forEach.call(document.querySelectorAll("#tabs button"),function(b){b.classList.toggle("on",b.dataset.t===hb);});document.body.classList.toggle("tab-meet",t==="meet");$("hdr").hidden=t==="emd"||t==="tview"||t==="md"||t==="lic"||t==="up"||t==="gt"||t==="lb"||t==="rec"||t==="trends"||t==="adm"||t==="att"||t==="meet";renderHeader();TABS[t]();renderUpd(t);navReveal();}
   $("tabs").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;try{history.replaceState(null,"","#"+(b.dataset.t==="meet"?"goal":b.dataset.t==="gt"?"events":b.dataset.t));}catch(x){}tvPushed=false;show(b.dataset.t);window.scrollTo(0,0);});
   window.addEventListener("hashchange",function(){show(location.hash.slice(1));window.scrollTo(0,0);});
   function checkDay(){var t=torKey();if(t!==today){var o=today;today=t;if(view===o)view=t;if(dv.c===o)dv.c=t;if(dv.l===o)dv.l=t;show(tab);}}
